@@ -102,7 +102,7 @@
 
   .modal-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.7); backdrop-filter:blur(6px); z-index:1000; align-items:center; justify-content:center; padding:20px; }
   .modal-overlay.active { display:flex; }
-  .modal { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); max-width:720px; width:100%; max-height:90vh; overflow-y:auto; padding:28px; box-shadow:0 20px 60px rgba(0,0,0,.5); position:relative; }
+  .modal { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); max-width:850px; width:100%; max-height:90vh; overflow-y:auto; padding:28px; box-shadow:0 20px 60px rgba(0,0,0,.5); position:relative; }
   .modal-close { position:absolute; top:16px; right:16px; background:var(--surface2); border:1px solid var(--border); color:var(--text); width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1.1rem; font-weight:800; transition:.2s; }
   .modal-close:hover { background:var(--red); color:white; }
   .modal h2 { font-size:1.4rem; font-weight:800; margin-bottom:4px; background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
@@ -204,7 +204,7 @@
   <div class="section-title">🏆 Podio del Día</div>
   <div class="table-wrap">
     <div class="table-scroll">
-      <table>
+      <table style="min-width: 100%; width: 100%;">
         <thead><tr><th>Categoría</th><th>🥇 1º</th><th>🥈 2º</th><th>🥉 3º</th></tr></thead>
         <tbody>
           <tr><td class="strong">Carreras más seguras</td><td><span class="badge b-green">C1 — ENTRE PANAS (36,30%)</span></td><td><span class="badge b-green">C3 — NO TIME TO WAIT (29,70%)</span></td><td><span class="badge b-green">C4 — CHOSEN FACTOR (23,60%)</span></td></tr>
@@ -213,7 +213,7 @@
           <tr><td class="strong">Favorito más frágil</td><td><span class="badge b-red">APTITUD (C8) — trainer 1,69%</span></td><td><span class="badge b-red">DON CACAYO (C9) — jockey 0%</span></td><td><span class="badge b-red">GRAN TORRENTE (C6) — esfuerzo 56,7</span></td></tr>
           <tr><td class="strong">Mejor esfuerzo final</td><td><span class="badge b-blue">INDISTINCT CHATTER (C7) — 89,9</span></td><td><span class="badge b-blue">ALESS QUEEN (C4) — 89,7</span></td><td><span class="badge b-blue">SRTA. CARORA (C10) — 85,7</span></td></tr>
           <tr><td class="strong">Mejor desaceleración</td><td><span class="badge b-blue">INDISTINCT CHATTER (C7) — 0,13</span></td><td><span class="badge b-blue">RIO UNARE (C8) — 0,21</span></td><td><span class="badge b-blue">MISS ATALANTA (C10) — 0,22</span></td></tr>
-          <tr><td class="strong">Mejor yunta</td><td><span class="badge b-gold">MAGNETO (C12) — 80,00%</span></td><td><span class="badge b-gold">MISS BONAIRE (C2) — 100%</span></td><td><span class="badge b-gold">MISTER BONAIRE (C6) — 100%</span></td></tr>
+          <tr><td class="strong">Mejor yunta</td><td><span class="badge b-gold">MISS BONAIRE (C2) — 100%</span></td><td><span class="badge b-gold">MISTER BONAIRE (C6) — 100%</span></td><td><span class="badge b-gold">CARORA'S DREAM (C11) — 35,71%</span></td></tr>
           <tr><td class="strong">Mejor trainer</td><td><span class="badge b-purple">MAGNETO (C12) — 40,00%</span></td><td><span class="badge b-purple">NO TIME TO WAIT / MAMA BELLA (C3) — 22,75%</span></td><td><span class="badge b-purple">ALESS QUEEN (C4) — 22,75%</span></td></tr>
         </tbody>
       </table>
@@ -256,7 +256,7 @@
 </div>
 
 <script>
-const CARRERAS = [
+var CARRERAS = [
   {n:1, dist:1300, cat:'Pot.Per/M2a', ej:7, probMax:80.53, top3:83, fav:'ENTRE PANAS', favPct:36.30, value:'TELEMACO', valuePct:24.30, risk:'—', riskPct:0, clave:'Mejor tiempo 80,42; desac. 0,30', ganador:'ENTRE PANAS (1)', exacta:'1 → 7/2', trifecta:'1-7-2', valueJugada:'TELEMACO (7)', retirados:[]},
   {n:2, dist:1300, cat:'Pot.Per/H2a', ej:7, probMax:79.92, top3:69, fav:'MISS BONAIRE', favPct:29.50, value:'SATIRA', valuePct:0.80, risk:'—', riskPct:0, clave:'Yunta 100%; Mejor tiempo 79,52', ganador:'MISS BONAIRE (7)', exacta:'7 → 4/3', trifecta:'7-4-3', valueJugada:'SATIRA (1)', retirados:[6]},
   {n:3, dist:1500, cat:'G-2/H4a+', ej:7, probMax:92.83, top3:66, fav:'NO TIME TO WAIT', favPct:29.70, value:'MAMA BELLA', valuePct:21.60, risk:'—', riskPct:0, clave:'Mejor esfuerzo 83,7; trainer 22,75%', ganador:'NO TIME TO WAIT (2)', exacta:'2 → 3/1', trifecta:'2-3-1', valueJugada:'MAMA BELLA (3)', retirados:[8]},
@@ -271,56 +271,69 @@ const CARRERAS = [
   {n:12, dist:1200, cat:'G-1/M3y4a', ej:12, probMax:73.89, top3:40.1, fav:'MAGABURE', favPct:16.30, value:'MAGNETO', valuePct:9.00, risk:'—', riskPct:0, clave:'Yunta 80,00% · trainer 40,00% (MAGNETO)', ganador:'MAGABURE (12)', exacta:'12 → 8/10', trifecta:'12-8-10', valueJugada:'MAGNETO (2)', retirados:[]}
 ];
 
-const EJEMPLARES = [
-  {c:1,pos:1,nom:'ENTRE PANAS',pct:36.30,vel:87.7,esf:75.5,des:0.30,joc:11.43,tra:17.17,yun:20.69,traq:4.2},
-  {c:1,pos:2,nom:'TELEMACO',pct:24.30,vel:60.0,esf:60.0,des:1.00,joc:15.06,tra:13.27,yun:6.45,traq:4.0},
-  {c:1,pos:3,nom:'KUPIDO',pct:22.10,vel:86.5,esf:68.6,des:0.54,joc:12.50,tra:16.58,yun:11.11,traq:4.0},
-  {c:1,pos:4,nom:'TORNADO DEL VALLE',pct:14.90,vel:80.9,esf:77.9,des:0.51,joc:0.00,tra:22.75,yun:0.00,traq:3.8},
-  {c:2,pos:1,nom:'MISS BONAIRE',pct:29.50,vel:60.0,esf:60.0,des:1.00,joc:16.89,tra:17.65,yun:100.00,traq:5.0},
-  {c:2,pos:2,nom:'SANTA PASION',pct:29.20,vel:60.0,esf:60.0,des:1.00,joc:16.80,tra:16.67,yun:18.18,traq:4.6},
-  {c:2,pos:3,nom:'MORE SILVER KISSES',pct:21.50,vel:60.0,esf:60.0,des:1.00,joc:15.06,tra:14.12,yun:0.00,traq:4.8},
-  {c:3,pos:1,nom:'NO TIME TO WAIT',pct:29.70,vel:82.6,esf:83.7,des:0.34,joc:16.89,tra:22.75,yun:23.91,traq:4.8},
-  {c:3,pos:2,nom:'MAMA BELLA',pct:21.60,vel:89.9,esf:81.2,des:0.44,joc:24.32,tra:22.75,yun:34.82,traq:4.0},
-  {c:3,pos:3,nom:'TRULY YOU',pct:15.20,vel:84.3,esf:79.7,des:0.23,joc:11.90,tra:14.12,yun:19.23,traq:3.0},
-  {c:3,pos:4,nom:'GRAND STICKER',pct:10.20,vel:90.0,esf:80.6,des:0.42,joc:16.13,tra:12.43,yun:16.67,traq:3.5},
-  {c:4,pos:1,nom:'CHOSEN FACTOR',pct:23.60,vel:91.8,esf:84.3,des:0.31,joc:16.80,tra:16.58,yun:24.49,traq:4.8},
-  {c:4,pos:2,nom:'ALESS QUEEN',pct:21.20,vel:90.9,esf:89.7,des:0.53,joc:24.32,tra:22.75,yun:34.82,traq:4.8},
-  {c:4,pos:3,nom:'STAR OF GOD',pct:20.10,vel:91.7,esf:84.2,des:0.49,joc:16.89,tra:13.37,yun:0.00,traq:4.0},
-  {c:4,pos:4,nom:'SIZZLE',pct:16.90,vel:84.4,esf:81.2,des:0.34,joc:9.39,tra:7.28,yun:26.67,traq:3.0},
-  {c:5,pos:1,nom:'TRES ROSAS',pct:19.00,vel:84.2,esf:74.3,des:0.53,joc:16.13,tra:16.58,yun:21.43,traq:2.5},
-  {c:5,pos:2,nom:'MEZCAL',pct:15.70,vel:80.6,esf:65.2,des:0.37,joc:0.00,tra:14.12,yun:0.00,traq:3.8},
-  {c:5,pos:3,nom:'GYPSY QUEEN',pct:9.40,vel:84.7,esf:79.6,des:0.42,joc:6.38,tra:14.12,yun:6.25,traq:3.5},
-  {c:5,pos:4,nom:'JULIETA',pct:12.80,vel:77.8,esf:64.0,des:0.44,joc:4.55,tra:9.43,yun:7.69,traq:3.8},
-  {c:6,pos:1,nom:'MISTER BONAIRE',pct:30.30,vel:91.2,esf:89.1,des:0.36,joc:24.32,tra:17.65,yun:100.00,traq:4.8},
-  {c:6,pos:2,nom:'GRAN TORRENTE',pct:32.90,vel:84.9,esf:56.7,des:0.49,joc:22.99,tra:19.51,yun:46.15,traq:3.8},
-  {c:6,pos:3,nom:'JET FUEL',pct:7.60,vel:88.3,esf:77.1,des:0.35,joc:14.12,tra:19.51,yun:16.22,traq:4.0},
-  {c:6,pos:4,nom:'AVIADOR MAG',pct:8.30,vel:75.8,esf:67.7,des:0.30,joc:13.55,tra:12.90,yun:0.00,traq:4.5},
-  {c:7,pos:1,nom:'INDISTINCT CHATTER',pct:7.10,vel:72.0,esf:89.9,des:0.13,joc:15.06,tra:14.12,yun:0.00,traq:3.7},
-  {c:7,pos:2,nom:'LADY ESMERALDA',pct:12.20,vel:60.0,esf:60.0,des:1.00,joc:24.32,tra:16.67,yun:15.91,traq:5.0},
-  {c:7,pos:3,nom:'LARASTONE',pct:14.90,vel:82.1,esf:71.2,des:0.46,joc:4.65,tra:14.12,yun:0.00,traq:3.0},
-  {c:7,pos:4,nom:'BEYONCE CHAMP',pct:12.10,vel:80.8,esf:76.6,des:0.45,joc:13.89,tra:12.43,yun:33.33,traq:3.5},
-  {c:8,pos:1,nom:'APTITUD',pct:17.40,vel:88.0,esf:66.0,des:0.55,joc:13.70,tra:1.69,yun:0.00,traq:3.7},
-  {c:8,pos:2,nom:'RIO UNARE',pct:14.20,vel:78.7,esf:83.8,des:0.21,joc:3.85,tra:9.09,yun:0.00,traq:3.6},
-  {c:8,pos:3,nom:'PARADIGMA',pct:11.80,vel:76.0,esf:71.9,des:1.05,joc:10.61,tra:0.00,yun:0.00,traq:3.2},
-  {c:8,pos:4,nom:'CHON BRADY',pct:0.60,vel:81.1,esf:78.0,des:0.24,joc:11.43,tra:10.09,yun:0.00,traq:3.5},
-  {c:9,pos:1,nom:'FURETTO',pct:14.80,vel:83.9,esf:82.2,des:0.30,joc:15.06,tra:13.27,yun:6.45,traq:3.5},
-  {c:9,pos:2,nom:'ZUCCHERO',pct:14.60,vel:86.6,esf:65.9,des:0.46,joc:5.56,tra:17.17,yun:8.33,traq:3.0},
-  {c:9,pos:3,nom:'VINICIUS JR.',pct:13.50,vel:83.0,esf:80.3,des:0.42,joc:22.99,tra:5.45,yun:0.00,traq:3.0},
-  {c:9,pos:4,nom:'FEEDSTOCK',pct:3.70,vel:81.5,esf:83.0,des:0.28,joc:24.32,tra:16.28,yun:0.00,traq:3.5},
-  {c:10,pos:1,nom:'PRINCESS BLACK',pct:14.40,vel:87.3,esf:70.2,des:0.41,joc:15.06,tra:7.28,yun:7.69,traq:4.0},
-  {c:10,pos:2,nom:'SRTA. CARORA',pct:11.00,vel:87.2,esf:85.7,des:0.34,joc:24.32,tra:17.17,yun:28.57,traq:4.0},
-  {c:10,pos:3,nom:'MECHA',pct:14.40,vel:60.0,esf:60.0,des:1.00,joc:16.80,tra:16.58,yun:24.49,traq:3.0},
-  {c:10,pos:4,nom:'ALTIVA',pct:3.30,vel:82.0,esf:82.6,des:0.35,joc:16.89,tra:16.67,yun:0.00,traq:3.0},
-  {c:10,pos:5,nom:'MISS ATALANTA',pct:1.60,vel:81.4,esf:80.1,des:0.22,joc:10.71,tra:15.56,yun:12.50,traq:3.6},
-  {c:11,pos:1,nom:'CASTANA POWER',pct:15.70,vel:86.9,esf:75.7,des:0.38,joc:12.10,tra:13.27,yun:22.22,traq:3.0},
-  {c:11,pos:2,nom:'CARORA\'S DREAM',pct:12.60,vel:85.0,esf:71.4,des:0.25,joc:12.24,tra:17.17,yun:35.71,traq:3.0},
-  {c:11,pos:3,nom:'GRAND GALA',pct:11.50,vel:87.6,esf:72.7,des:0.39,joc:0.00,tra:8.72,yun:0.00,traq:2.5},
-  {c:11,pos:4,nom:'BELLSONHERSHOES',pct:8.40,vel:87.6,esf:75.7,des:0.34,joc:15.06,tra:13.37,yun:22.73,traq:3.0},
-  {c:11,pos:5,nom:'DE GALA',pct:5.40,vel:85.8,esf:70.8,des:0.24,joc:4.65,tra:8.59,yun:3.57,traq:2.5},
-  {c:12,pos:1,nom:'MAGABURE',pct:16.30,vel:87.5,esf:80.1,des:0.34,joc:16.89,tra:17.17,yun:11.63,traq:4.0},
-  {c:12,pos:2,nom:'SHAWORD',pct:10.20,vel:91.2,esf:76.3,des:0.44,joc:12.10,tra:9.77,yun:18.42,traq:2.5},
-  {c:12,pos:3,nom:'ALKALINO',pct:13.60,vel:88.8,esf:76.2,des:0.35,joc:18.30,tra:14.08,yun:0.00,traq:4.2},
-  {c:12,pos:4,nom:'MAGNETO',pct:9.00,vel:86.4,esf:77.6,des:0.48,joc:16.80,tra:40.00,yun:80.00,traq:4.5}
+var EJEMPLARES = [
+  {c:1,pos:1,nom:'ENTRE PANAS',pct:36.30,vel:87.7,esf:75.5,des:0.30,joc:11.43,tra:17.17,yun:20.69,traq:4.2,ejercicio:'Galopó 2 vueltas (EP) (+GR)'},
+  {c:1,pos:2,nom:'TELEMACO',pct:24.30,vel:60.0,esf:60.0,des:1.00,joc:15.06,tra:13.27,yun:6.45,traq:4.0,ejercicio:'Galopó 2 vueltas (EP) (con H.Lagoon Falls)'},
+  {c:1,pos:3,nom:'KUPIDO',pct:22.10,vel:86.5,esf:68.6,des:0.54,joc:12.50,tra:16.58,yun:11.11,traq:4.0,ejercicio:'No reportado'},
+  {c:1,pos:4,nom:'TORNADO DEL VALLE',pct:14.90,vel:80.9,esf:77.9,des:0.51,joc:0.00,tra:22.75,yun:0.00,traq:3.8,ejercicio:'Galopó 2 vueltas (EP) (-GR)'},
+  
+  {c:2,pos:1,nom:'MISS BONAIRE',pct:29.50,vel:60.0,esf:60.0,des:1.00,joc:16.89,tra:17.65,yun:100.00,traq:5.0,ejercicio:'No reportado'},
+  {c:2,pos:2,nom:'SANTA PASION',pct:29.20,vel:60.0,esf:60.0,des:1.00,joc:16.80,tra:16.67,yun:18.18,traq:4.6,ejercicio:'Galopó 2 vueltas (EP) (con H.Hush Now)'},
+  {c:2,pos:3,nom:'MORE SILVER KISSES',pct:21.50,vel:60.0,esf:60.0,des:1.00,joc:15.06,tra:14.12,yun:0.00,traq:4.8,ejercicio:'No reportado'},
+  
+  {c:3,pos:1,nom:'NO TIME TO WAIT',pct:29.70,vel:82.6,esf:83.7,des:0.34,joc:16.89,tra:22.75,yun:23.91,traq:4.8,ejercicio:'Galopó 2 vueltas (EP)'},
+  {c:3,pos:2,nom:'MAMA BELLA',pct:21.60,vel:89.9,esf:81.2,des:0.44,joc:24.32,tra:22.75,yun:34.82,traq:4.0,ejercicio:'Galopó 2 vueltas (EP)'},
+  {c:3,pos:3,nom:'TRULY YOU',pct:15.20,vel:84.3,esf:79.7,des:0.23,joc:11.90,tra:14.12,yun:19.23,traq:3.0,ejercicio:'Galopó suave (EP)'},
+  {c:3,pos:4,nom:'GRAND STICKER',pct:10.20,vel:90.0,esf:80.6,des:0.42,joc:16.13,tra:12.43,yun:16.67,traq:3.5,ejercicio:'No reportado'},
+  
+  {c:4,pos:1,nom:'CHOSEN FACTOR',pct:23.60,vel:91.8,esf:84.3,des:0.31,joc:16.80,tra:16.58,yun:24.49,traq:4.8,ejercicio:'Galopó suave (EP)'},
+  {c:4,pos:2,nom:'ALESS QUEEN',pct:21.20,vel:90.9,esf:89.7,des:0.53,joc:24.32,tra:22.75,yun:34.82,traq:4.8,ejercicio:'Galopó 2 vueltas (EP)'},
+  {c:4,pos:3,nom:'STAR OF GOD',pct:20.10,vel:91.7,esf:84.2,des:0.49,joc:16.89,tra:13.37,yun:0.00,traq:4.0,ejercicio:'Galopó suave (EP)'},
+  {c:4,pos:4,nom:'SIZZLE',pct:16.90,vel:84.4,esf:81.2,des:0.34,joc:9.39,tra:7.28,yun:26.67,traq:3.0,ejercicio:'Galopó suave (EP)'},
+  
+  {c:5,pos:1,nom:'TRES ROSAS',pct:19.00,vel:84.2,esf:74.3,des:0.53,joc:16.13,tra:16.58,yun:21.43,traq:2.5,ejercicio:'No reportado'},
+  {c:5,pos:2,nom:'MEZCAL',pct:15.70,vel:80.6,esf:65.2,des:0.37,joc:0.00,tra:14.12,yun:0.00,traq:3.8,ejercicio:'No reportado'},
+  {c:5,pos:3,nom:'GYPSY QUEEN',pct:9.40,vel:84.7,esf:79.6,des:0.42,joc:6.38,tra:14.12,yun:6.25,traq:3.5,ejercicio:'No reportado'},
+  {c:5,pos:4,nom:'GRAND SENSATION',pct:8.50,vel:80.1,esf:78.0,des:0.40,joc:13.89,tra:12.43,yun:33.33,traq:2.5,ejercicio:'Galopó 2 vueltas (ES)'},
+  
+  {c:6,pos:1,nom:'MISTER BONAIRE',pct:30.30,vel:91.2,esf:89.1,des:0.36,joc:24.32,tra:17.65,yun:100.00,traq:4.8,ejercicio:'Reconoció el aparato (EP)'},
+  {c:6,pos:2,nom:'GRAN TORRENTE',pct:32.90,vel:84.9,esf:56.7,des:0.49,joc:22.99,tra:19.51,yun:46.15,traq:3.8,ejercicio:'Reconoció el aparato (ES)'},
+  {c:6,pos:3,nom:'JET FUEL',pct:7.60,vel:88.3,esf:77.1,des:0.35,joc:14.12,tra:19.51,yun:16.22,traq:4.0,ejercicio:'Reconoció el aparato (EP) (+GR)'},
+  {c:6,pos:4,nom:'AVIADOR MAG',pct:8.30,vel:75.8,esf:67.7,des:0.30,joc:13.55,tra:12.90,yun:0.00,traq:4.5,ejercicio:'Galopó 2 vueltas (EP)'},
+  
+  {c:7,pos:1,nom:'INDISTINCT CHATTER',pct:7.10,vel:72.0,esf:89.9,des:0.13,joc:15.06,tra:14.12,yun:0.00,traq:3.7,ejercicio:'Galopó suave (EP)'},
+  {c:7,pos:2,nom:'LADY ESMERALDA',pct:12.20,vel:60.0,esf:60.0,des:1.00,joc:24.32,tra:16.67,yun:15.91,traq:5.0,ejercicio:'Galopó suave (EP)'},
+  {c:7,pos:3,nom:'LARASTONE',pct:14.90,vel:82.1,esf:71.2,des:0.46,joc:4.65,tra:14.12,yun:0.00,traq:3.0,ejercicio:'No reportado'},
+  {c:7,pos:4,nom:'BEYONCE CHAMP',pct:12.10,vel:80.8,esf:76.6,des:0.45,joc:13.89,tra:12.43,yun:33.33,traq:3.5,ejercicio:'Galopó suave (EP)'},
+  {c:7,pos:5,nom:'CHIARAROCK',pct:8.00,vel:74.2,esf:68.1,des:0.85,joc:12.10,tra:9.77,yun:18.42,traq:2.5,ejercicio:'Galoparon 2 vueltas apareados (EP)'},
+  
+  {c:8,pos:1,nom:'APTITUD',pct:17.40,vel:88.0,esf:66.0,des:0.55,joc:13.70,tra:1.69,yun:0.00,traq:3.7,ejercicio:'Galopó 2 vueltas (EP)'},
+  {c:8,pos:2,nom:'RIO UNARE',pct:14.20,vel:78.7,esf:83.8,des:0.21,joc:3.85,tra:9.09,yun:0.00,traq:3.6,ejercicio:'No reportado'},
+  {c:8,pos:3,nom:'PARADIGMA',pct:11.80,vel:76.0,esf:71.9,des:1.05,joc:10.61,tra:0.00,yun:0.00,traq:3.2,ejercicio:'No reportado'},
+  {c:8,pos:4,nom:'CHON BRADY',pct:0.60,vel:81.1,esf:78.0,des:0.24,joc:11.43,tra:10.09,yun:0.00,traq:3.5,ejercicio:'Galopó suave (EP)'},
+  {c:8,pos:5,nom:'GABO WHITE',pct:10.00,vel:79.8,esf:77.9,des:0.47,joc:13.49,tra:14.94,yun:0.00,traq:3.0,ejercicio:'Galopó 2 vueltas (ES)'},
+  
+  {c:9,pos:1,nom:'FURETTO',pct:14.80,vel:83.9,esf:82.2,des:0.30,joc:15.06,tra:13.27,yun:6.45,traq:3.5,ejercicio:'Galopó 2 vueltas (EP)'},
+  {c:9,pos:2,nom:'ZUCCHERO',pct:14.60,vel:86.6,esf:65.9,des:0.46,joc:5.56,tra:17.17,yun:8.33,traq:3.0,ejercicio:'Galopó suave (EP)'},
+  {c:9,pos:3,nom:'VINICIUS JR.',pct:13.50,vel:83.0,esf:80.3,des:0.42,joc:22.99,tra:5.45,yun:0.00,traq:3.0,ejercicio:'No reportado'},
+  {c:9,pos:4,nom:'FEEDSTOCK',pct:3.70,vel:81.5,esf:83.0,des:0.28,joc:24.32,tra:16.28,yun:0.00,traq:3.5,ejercicio:'No reportado'},
+  
+  {c:10,pos:1,nom:'PRINCESS BLACK',pct:14.40,vel:87.3,esf:70.2,des:0.41,joc:15.06,tra:7.28,yun:7.69,traq:4.0,ejercicio:'Galopó 2 vueltas (EP)'},
+  {c:10,pos:2,nom:'SRTA. CARORA',pct:11.00,vel:87.2,esf:85.7,des:0.34,joc:24.32,tra:17.17,yun:28.57,traq:4.0,ejercicio:'Galopó suave (EP)'},
+  {c:10,pos:3,nom:'MECHA',pct:14.40,vel:60.0,esf:60.0,des:1.00,joc:16.80,tra:16.58,yun:24.49,traq:3.0,ejercicio:'No reportado'},
+  {c:10,pos:4,nom:'ALTIVA',pct:3.30,vel:82.0,esf:82.6,des:0.35,joc:16.89,tra:16.67,yun:0.00,traq:3.0,ejercicio:'Galopó 2 vueltas (EP)'},
+  {c:10,pos:5,nom:'MISS ATALANTA',pct:1.60,vel:81.4,esf:80.1,des:0.22,joc:10.71,tra:15.56,yun:12.50,traq:3.6,ejercicio:'No reportado'},
+  
+  {c:11,pos:1,nom:'CASTANA POWER',pct:15.70,vel:86.9,esf:75.7,des:0.38,joc:12.10,tra:13.27,yun:22.22,traq:3.0,ejercicio:'Galopó 2 vueltas (EP)'},
+  {c:11,pos:2,nom:'CARORA\'S DREAM',pct:12.60,vel:85.0,esf:71.4,des:0.25,joc:12.24,tra:17.17,yun:35.71,traq:3.0,ejercicio:'Galopó suave (EP)'},
+  {c:11,pos:3,nom:'GRAND GALA',pct:11.50,vel:87.6,esf:72.7,des:0.39,joc:0.00,tra:8.72,yun:0.00,traq:2.5,ejercicio:'No reportado'},
+  {c:11,pos:4,nom:'BELLSONHERSHOES',pct:8.40,vel:87.6,esf:75.7,des:0.34,joc:15.06,tra:13.37,yun:22.73,traq:3.0,ejercicio:'Galopó suave (ES) (+BB)'},
+  {c:11,pos:5,nom:'DE GALA',pct:5.40,vel:85.8,esf:70.8,des:0.24,joc:4.65,tra:8.59,yun:3.57,traq:2.5,ejercicio:'No reportado'},
+  
+  {c:12,pos:1,nom:'MAGABURE',pct:16.30,vel:87.5,esf:80.1,des:0.34,joc:16.89,tra:17.17,yun:11.63,traq:4.0,ejercicio:'Galopó suave (ES)'},
+  {c:12,pos:2,nom:'SHAWORD',pct:10.20,vel:91.2,esf:76.3,des:0.44,joc:12.10,tra:9.77,yun:18.42,traq:2.5,ejercicio:'(EP) Sin detalle'},
+  {c:12,pos:3,nom:'ALKALINO',pct:13.60,vel:88.8,esf:76.2,des:0.35,joc:18.30,tra:14.08,yun:0.00,traq:4.2,ejercicio:'Galopó suave (EP)'},
+  {c:12,pos:4,nom:'MAGNETO',pct:9.00,vel:86.4,esf:77.6,des:0.48,joc:16.80,tra:40.00,yun:80.00,traq:4.5,ejercicio:'Galopó 2 vueltas (EP)'}
 ];
 
 function score(e) {
@@ -359,16 +372,16 @@ renderBarChart('chartApertura',
 );
 
 const values = [
-  {nom:'MAGNETO', c:12, pct:9.00, desc:'Yunta 80,00% + trainer 40,00% (los mejores de las 12 carreras), esfuerzo 77,6, traqueos 4,5.'},
+  {nom:'MAGNETO', c:12, pct:9.00, desc:'Yunta 80,00% + trainer 40,00% (los mejores de las 12 carreras), esfuerzo 77,6, traqueos 4,5. Galopó 2 vueltas.'},
   {nom:'LADY ESMERALDA', c:7, pct:12.20, desc:'El retiro de Pastoreña la deja con vía libre. Tiene el mejor jockey (24,32%) y traqueos 5,0.'},
   {nom:'FEEDSTOCK', c:9, pct:3.70, desc:'Mejor esfuerzo 83,0, mejor desaceleración 0,28, mejor jockey 24,32%.'},
-  {nom:'CHON BRADY', c:8, pct:0.60, desc:'2ª mejor desaceleración 0,24, esfuerzo 78,0, desv. 0,60 (consistencia casi perfecta).'},
-  {nom:'INDISTINCT CHATTER', c:7, pct:7.10, desc:'Mejor tiempo, mejor esfuerzo 89,9, mejor desaceleración 0,13.'},
-  {nom:'SRTA. CARORA', c:10, pct:11.00, desc:'Mejor esfuerzo 85,7, mejor jockey 24,32%, mejor yunta 28,57%.'},
+  {nom:'CHON BRADY', c:8, pct:0.60, desc:'2ª mejor desaceleración 0,24, esfuerzo 78,0, desv. 0,60 (consistencia casi perfecta). Galopó suave.'},
+  {nom:'INDISTINCT CHATTER', c:7, pct:7.10, desc:'Mejor tiempo, mejor esfuerzo 89,9, mejor desaceleración 0,13. Galopó suave.'},
+  {nom:'SRTA. CARORA', c:10, pct:11.00, desc:'Mejor esfuerzo 85,7, mejor jockey 24,32%, mejor yunta 28,57%. Galopó suave.'},
   {nom:'MISS ATALANTA', c:10, pct:1.60, desc:'Mejor desaceleración 0,22, esfuerzo 80,1, desv. 1,6.'},
   {nom:'BELLSONHERSHOES', c:11, pct:8.40, desc:'Velocidad 87,6 (mejor), esfuerzo 75,7, desaceleración 0,34, jockey 15,06%, yunta 22,73%.'},
-  {nom:'JET FUEL', c:6, pct:7.60, desc:'2ª mejor velocidad 88,3, 2º mejor esfuerzo 77,1, mejor trainer 19,51%.'},
-  {nom:'ALESS QUEEN', c:4, pct:21.20, desc:'Mejor esfuerzo 89,7, mejor jockey 24,32%, mejor trainer 22,75%, mejor yunta 34,82%.'}
+  {nom:'JET FUEL', c:6, pct:7.60, desc:'2ª mejor velocidad 88,3, 2º mejor esfuerzo 77,1, mejor trainer 19,51%. Reconoció el aparato.'},
+  {nom:'ALESS QUEEN', c:4, pct:21.20, desc:'Mejor esfuerzo 89,7, mejor jockey 24,32%, mejor trainer 22,75%, mejor yunta 34,82%. Galopó 2 vueltas.'}
 ];
 const chartValue = document.getElementById('chartValue');
 chartValue.innerHTML = '';
@@ -469,7 +482,7 @@ values.forEach(v => {
 const risks = [
   {nom:'APTITUD', c:8, pct:17.40, desc:'Mejor tiempo pero trainer 1,69% y yunta 0,00%.'},
   {nom:'DON CACAYO', c:9, pct:16.90, desc:'Mejor tiempo pero jockey 0,00% y yunta 0,00%.'},
-  {nom:'GRAN TORRENTE', c:6, pct:32.90, desc:'Mayor % pero peor esfuerzo final del campo (56,7).'},
+  {nom:'GRAN TORRENTE', c:6, pct:32.90, desc:'Mayor % pero peor esfuerzo final del campo (56,7). Solo reconoció el aparato.'},
   {nom:'MEZCAL', c:5, pct:15.70, desc:'Jockey 0,00% y yunta 0,00%.'},
   {nom:'GRAND GALA', c:11, pct:11.50, desc:'Mejor velocidad 87,6 y mejor tiempo distancia, pero jockey 0,00%.'},
   {nom:'LARASTONE', c:7, pct:14.90, desc:'Mayor % del campo pero jockey 4,65%.'}
@@ -489,7 +502,7 @@ function openCarreraModal(n) {
   const ej = EJEMPLARES.filter(e => e.c === n);
   let rows = '';
   ej.forEach(e => {
-    rows += '<tr><td class="strong">'+e.nom+'</td><td class="num">'+e.pct.toFixed(2)+'%</td><td class="num">'+e.vel.toFixed(1)+'</td><td class="num">'+e.esf.toFixed(1)+'</td><td class="num">'+e.des.toFixed(2)+'</td></tr>';
+    rows += '<tr><td class="strong">'+e.nom+'</td><td class="num">'+e.pct.toFixed(2)+'%</td><td class="num">'+e.vel.toFixed(1)+'</td><td class="num">'+e.esf.toFixed(1)+'</td><td class="num">'+e.des.toFixed(2)+'</td><td class="dim" style="font-size:0.75rem;">'+(e.ejercicio || '—')+'</td></tr>';
   });
   
   let warningHtml = '';
@@ -511,8 +524,8 @@ function openCarreraModal(n) {
   html += '<div class="modal-bar"><div class="mb-label"><span>Top 3 suma</span><span>'+c.top3+'%</span></div><div class="mb-track"><div class="mb-fill" style="width:'+c.top3+'%;background:linear-gradient(90deg,var(--yellow),var(--orange))"></div></div></div>';
   html += '<p style="font-size:.85rem;color:var(--text-muted);margin:14px 0 10px"><strong>Dato clave:</strong> '+c.clave+'</p>';
   html += '<p style="font-size:.85rem;color:var(--text-muted);margin-bottom:10px"><strong>Jugada:</strong> '+c.ganador+' · Exacta '+c.exacta+' · Trifecta '+c.trifecta+' · Value: '+c.valueJugada+'</p>';
-  html += '<h3 style="font-size:.9rem;margin:16px 0 8px;color:var(--accent)">Top ejemplares de la carrera</h3>';
-  html += '<table style="min-width:auto;font-size:.8rem"><thead><tr><th>Ejemplar</th><th>%Sim</th><th>Vel</th><th>Esf</th><th>Desac</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  html += '<h3 style="font-size:.9rem;margin:16px 0 8px;color:var(--accent)">Top ejemplares y Ejercicios Matutinos</h3>';
+  html += '<table style="min-width:auto;font-size:.8rem"><thead><tr><th>Ejemplar</th><th>%Sim</th><th>Vel</th><th>Esf</th><th>Desac</th><th>Ejercicio (INH)</th></tr></thead><tbody>'+rows+'</tbody></table>';
   
   document.getElementById('modalContent').innerHTML = html;
   document.getElementById('modal').classList.add('active');
@@ -540,6 +553,7 @@ function openEjemplarModal(e) {
   html += '<div class="modal-bar"><div class="mb-label"><span>Yunta</span><span>'+e.yun.toFixed(2)+'%</span></div><div class="mb-track"><div class="mb-fill" style="width:'+Math.min(e.yun,100)+'%;background:var(--gold)"></div></div></div>';
   html += '<div class="modal-bar"><div class="mb-label"><span>Jockey</span><span>'+e.joc.toFixed(2)+'%</span></div><div class="mb-track"><div class="mb-fill" style="width:'+Math.min(e.joc*4,100)+'%;background:var(--orange)"></div></div></div>';
   html += '<div class="modal-bar"><div class="mb-label"><span>Trainer</span><span>'+e.tra.toFixed(2)+'%</span></div><div class="mb-track"><div class="mb-fill" style="width:'+Math.min(e.tra*2.5,100)+'%;background:var(--red)"></div></div></div>';
+  html += '<p style="font-size:.85rem;color:var(--text-muted);margin-top:16px;background:var(--surface2);padding:10px;border-radius:8px;"><strong>Ejercicio Matutino (INH):</strong><br>'+e.ejercicio+'</p>';
   
   document.getElementById('modalContent').innerHTML = html;
   document.getElementById('modal').classList.add('active');
@@ -564,10 +578,10 @@ function exportCSV() {
   CARRERAS.forEach(c => {
     csv += c.n+','+c.dist+','+c.cat+','+c.ej+','+c.probMax+',"'+c.fav+'",'+c.favPct+',"'+c.value+'",'+c.valuePct+',"'+c.risk+'","'+c.clave+'","'+c.retirados.join('-')+'"\n';
   });
-  csv += '\n\nRANKING GLOBAL\nPos,Carrera,Ejemplar,Score,%Sim,Vel,Esf,Desac,Jockey,Trainer,Yunta,Traqueos\n';
+  csv += '\n\nRANKING GLOBAL\nPos,Carrera,Ejemplar,Score,%Sim,Vel,Esf,Desac,Jockey,Trainer,Yunta,Traqueos,Ejercicio\n';
   const sorted = EJEMPLARES.map(e => ({...e, score: score(e)})).sort((a,b) => b.score - a.score);
   sorted.forEach((e,i) => {
-    csv += (i+1)+',C'+e.c+',"'+e.nom+'",'+e.score.toFixed(1)+','+e.pct+','+e.vel+','+e.esf+','+e.des+','+e.joc+','+e.tra+','+e.yun+','+e.traq+'\n';
+    csv += (i+1)+',C'+e.c+',"'+e.nom+'",'+e.score.toFixed(1)+','+e.pct+','+e.vel+','+e.esf+','+e.des+','+e.joc+','+e.tra+','+e.yun+','+e.traq+',"'+e.ejercicio+'"\n';
   });
   const blob = new Blob([csv], {type: 'text/csv;charset=utf-8;'});
   const url = URL.createObjectURL(blob);
