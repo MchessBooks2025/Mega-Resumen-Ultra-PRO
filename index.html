@@ -1,32 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏇 Mega Resumen Ultra PRO — 12 Carreras | 29/11/2026</title>
+<style>
+  :root {
+    --bg: #0f172a; --surface: #1e293b; --surface2: #334155; --border: #475569;
+    --text: #f1f5f9; --text-muted: #94a3b8;
+    --accent: #38bdf8; --accent2: #a78bfa; --green: #34d399;
+    --yellow: #fbbf24; --red: #f87171; --orange: #fb923c; --gold: #facc15;
+    --radius: 14px; --shadow: 0 4px 24px rgba(0,0,0,.35);
+  }
+  body.light {
+    --bg: #f1f5f9; --surface: #ffffff; --surface2: #e2e8f0; --border: #cbd5e1;
+    --text: #0f172a; --text-muted: #64748b; --shadow: 0 4px 24px rgba(0,0,0,.08);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:24px; transition:background .3s,color .3s; }
+  .container { max-width:1600px; margin:0 auto; }
+
+  header { background:linear-gradient(135deg,#1e293b 0%,#0f172a 50%,#1e1b4b 100%); border-radius:var(--radius); padding:32px; margin-bottom:24px; box-shadow:var(--shadow); position:relative; overflow:hidden; border:1px solid var(--border); }
+  body.light header { background:linear-gradient(135deg,#e0f2fe 0%,#f1f5f9 50%,#ede9fe 100%); }
+  header::before { content:''; position:absolute; top:-50%; right:-10%; width:400px; height:400px; background:radial-gradient(circle,rgba(56,189,248,.15) 0%,transparent 70%); border-radius:50%; }
+  header h1 { font-size:clamp(1.5rem,3vw,2.4rem); font-weight:800; letter-spacing:-1px; background:linear-gradient(90deg,var(--accent),var(--accent2),var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:6px; }
+  header .subtitle { color:var(--text-muted); font-size:.95rem; }
+  .header-controls { position:absolute; top:20px; right:24px; display:flex; gap:8px; flex-wrap:wrap; }
+  .btn-ctrl { background:var(--surface2); border:1px solid var(--border); color:var(--text); padding:8px 14px; border-radius:999px; cursor:pointer; font-size:.78rem; font-weight:700; transition:.2s; }
+  .btn-ctrl:hover { transform:scale(1.05); border-color:var(--accent); }
+
+  .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-bottom:24px; }
+  .stat-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); transition:.2s; }
+  .stat-card:hover { transform:translateY(-3px); border-color:var(--accent); }
+  .stat-card .label { font-size:.72rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); font-weight:700; }
+  .stat-card .value { font-size:1.8rem; font-weight:800; margin-top:4px; }
+  .stat-card .detail { font-size:.8rem; color:var(--text-muted); margin-top:2px; }
+  .v-green{color:var(--green)} .v-yellow{color:var(--yellow)} .v-red{color:var(--red)} .v-accent{color:var(--accent)} .v-gold{color:var(--gold)} .v-purple{color:var(--accent2)}
+
+  .section-title { font-size:1.15rem; font-weight:800; margin:32px 0 14px; display:flex; align-items:center; gap:10px; letter-spacing:-.3px; }
+  .section-title::after { content:''; flex:1; height:2px; background:linear-gradient(90deg,var(--border),transparent); }
+
+  .table-wrap { background:var(--surface); border-radius:var(--radius); border:1px solid var(--border); box-shadow:var(--shadow); overflow:hidden; margin-bottom:20px; }
+  .table-scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.82rem; min-width:900px; }
+  thead th { background:var(--surface2); padding:12px 10px; text-align:left; font-size:.7rem; text-transform:uppercase; letter-spacing:.8px; color:var(--text-muted); font-weight:800; white-space:nowrap; position:sticky; top:0; border-bottom:2px solid var(--border); cursor:pointer; user-select:none; }
+  thead th:hover { color:var(--accent); }
+  tbody td { padding:10px; border-bottom:1px solid var(--border); vertical-align:middle; }
+  tbody tr { transition:.15s; cursor:pointer; }
+  tbody tr:hover { background:rgba(56,189,248,.08); }
+  tbody tr:last-child td { border-bottom:none; }
+
+  .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:.68rem; font-weight:800; letter-spacing:.3px; white-space:nowrap; }
+  .b-green{background:rgba(52,211,153,.15);color:var(--green)} .b-yellow{background:rgba(251,191,36,.15);color:var(--yellow)} .b-red{background:rgba(248,113,113,.15);color:var(--red)} .b-blue{background:rgba(56,189,248,.15);color:var(--accent)} .b-purple{background:rgba(167,139,250,.15);color:var(--accent2)} .b-orange{background:rgba(251,146,60,.15);color:var(--orange)} .b-gold{background:rgba(250,204,21,.15);color:var(--gold)}
+  .num{font-variant-numeric:tabular-nums;font-weight:700} .dim{color:var(--text-muted);font-size:.75rem} .strong{font-weight:800}
+
+  .value-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-bottom:20px; }
+  .value-card { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--green); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); transition:.2s; cursor:pointer; }
+  .value-card:hover { transform:translateY(-3px); box-shadow:0 8px 32px rgba(56,189,248,.15); }
+  .value-card.risk{border-left-color:var(--red)} .value-card.alert{border-left-color:var(--yellow)}
+  .value-card .vc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .value-card .vc-name{font-weight:800;font-size:1rem} .value-card .vc-race{font-size:.7rem;color:var(--text-muted);font-weight:700;text-transform:uppercase}
+  .value-card .vc-pct{font-size:1.4rem;font-weight:800} .value-card .vc-desc{font-size:.8rem;color:var(--text-muted);margin-top:6px;line-height:1.45}
+
+  /* GRÁFICOS CSS PUROS */
+  .chart-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(400px,1fr)); gap:20px; margin-bottom:20px; }
+  .chart-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); }
+  .chart-card h3 { font-size:.95rem; font-weight:800; margin-bottom:16px; color:var(--accent); }
+
+  .bar-chart { display:flex; align-items:flex-end; gap:6px; height:220px; padding:0 4px; border-bottom:2px solid var(--border); border-left:2px solid var(--border); }
+  .bar-col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; position:relative; }
+  .bar-fill { width:100%; max-width:38px; border-radius:6px 6px 0 0; transition:height .8s ease, transform .2s; position:relative; min-height:4px; }
+  .bar-fill:hover { transform:scaleY(1.05); filter:brightness(1.2); }
+  .bar-label { font-size:.65rem; color:var(--text-muted); margin-top:6px; font-weight:700; }
+  .bar-val { font-size:.7rem; font-weight:800; margin-bottom:4px; color:var(--text); }
+
+  .hbar-chart { display:flex; flex-direction:column; gap:10px; }
+  .hbar-row { display:grid; grid-template-columns:140px 1fr 60px; align-items:center; gap:10px; }
+  .hbar-name { font-size:.75rem; font-weight:700; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .hbar-track { background:var(--surface2); border-radius:999px; height:22px; overflow:hidden; position:relative; }
+  .hbar-fill { height:100%; border-radius:999px; transition:width .8s ease; display:flex; align-items:center; padding-left:8px; }
+  .hbar-fill span { font-size:.65rem; font-weight:800; color:#0f172a; }
+  .hbar-val { font-size:.75rem; font-weight:800; text-align:right; color:var(--text); }
+
+  .scatter-wrap { position:relative; height:300px; border-left:2px solid var(--border); border-bottom:2px solid var(--border); margin:10px 0 30px 30px; }
+  .scatter-dot { position:absolute; width:14px; height:14px; border-radius:50%; transform:translate(-50%,50%); transition:.2s; cursor:pointer; border:2px solid rgba(255,255,255,.2); }
+  .scatter-dot:hover { transform:translate(-50%,50%) scale(1.6); z-index:10; border-color:#fff; }
+  .scatter-x-label, .scatter-y-label { position:absolute; font-size:.7rem; color:var(--text-muted); font-weight:700; }
+  .scatter-x-label { bottom:-24px; left:50%; transform:translateX(-50%); }
+  .scatter-y-label { top:50%; left:-40px; transform:rotate(-90deg); transform-origin:center; white-space:nowrap; }
+  .scatter-grid-x, .scatter-grid-y { position:absolute; background:rgba(148,163,184,.12); }
+  .scatter-grid-x { width:100%; height:1px; left:0; }
+  .scatter-grid-y { height:100%; width:1px; top:0; }
+
+  .legend { display:flex; flex-wrap:wrap; gap:12px; margin-top:14px; font-size:.72rem; }
+  .legend-item { display:flex; align-items:center; gap:5px; color:var(--text-muted); }
+  .legend-dot { width:10px; height:10px; border-radius:50%; }
+
+  .toolbar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; align-items:center; }
+  .toolbar input, .toolbar select { background:var(--surface); border:1px solid var(--border); color:var(--text); padding:9px 14px; border-radius:10px; font-size:.85rem; outline:none; transition:.2s; }
+  .toolbar input:focus, .toolbar select:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(56,189,248,.15); }
+  .toolbar input { flex:1; min-width:200px; }
+
+  .modal-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.7); backdrop-filter:blur(6px); z-index:1000; align-items:center; justify-content:center; padding:20px; }
+  .modal-overlay.active { display:flex; }
+  .modal { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); max-width:720px; width:100%; max-height:90vh; overflow-y:auto; padding:28px; box-shadow:0 20px 60px rgba(0,0,0,.5); position:relative; }
+  .modal-close { position:absolute; top:16px; right:16px; background:var(--surface2); border:1px solid var(--border); color:var(--text); width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1.1rem; font-weight:800; transition:.2s; }
+  .modal-close:hover { background:var(--red); color:white; }
+  .modal h2 { font-size:1.4rem; font-weight:800; margin-bottom:4px; background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .modal .m-sub { color:var(--text-muted); font-size:.85rem; margin-bottom:20px; }
+  .modal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:20px; }
+  .modal-stat { background:var(--surface2); border-radius:10px; padding:12px; border:1px solid var(--border); }
+  .modal-stat .ms-label { font-size:.65rem; text-transform:uppercase; letter-spacing:.8px; color:var(--text-muted); font-weight:700; }
+  .modal-stat .ms-value { font-size:1.2rem; font-weight:800; margin-top:2px; }
+  .modal-bar { margin-bottom:14px; }
+  .modal-bar .mb-label { display:flex; justify-content:space-between; font-size:.78rem; margin-bottom:4px; }
+  .modal-bar .mb-track { height:10px; background:var(--surface2); border-radius:999px; overflow:hidden; }
+  .modal-bar .mb-fill { height:100%; border-radius:999px; transition:width .6s ease; }
+
+  footer { text-align:center; padding:24px; color:var(--text-muted); font-size:.8rem; border-top:1px solid var(--border); margin-top:32px; }
+
+  @media (max-width:600px) {
+    body{padding:12px} header{padding:22px} .header-controls{position:static;margin-top:14px} .chart-grid{grid-template-columns:1fr} .hbar-row{grid-template-columns:100px 1fr 50px}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="header-controls">
+      <button class="btn-ctrl" onclick="document.body.classList.toggle('light')">🌓 Tema</button>
+      <button class="btn-ctrl" onclick="exportCSV()">📤 CSV</button>
+      <button class="btn-ctrl" onclick="window.print()">🖨️ PDF</button>
+    </div>
+    <h1>🏇 Mega Resumen Ultra PRO — 12 Carreras</h1>
+    <p class="subtitle">29/11/2026 · Análisis numérico y estadístico vinculado a la simulación de tiempo · VP ULT. SEMAN 4,0 · <strong>Click en cualquier fila o tarjeta para ver ficha completa</strong></p>
+  </header>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="label">Carreras</div><div class="value v-accent">12</div><div class="detail">Total analizadas</div></div>
+    <div class="stat-card"><div class="label">Ejemplares</div><div class="value v-purple">116</div><div class="detail">En las 12 carreras</div></div>
+    <div class="stat-card"><div class="label">Probable máx.</div><div class="value v-green">92,83%</div><div class="detail">C3 — NO TIME TO WAIT</div></div>
+    <div class="stat-card"><div class="label">Probable mín.</div><div class="value v-red">67,25%</div><div class="detail">C6 — máxima incertidumbre</div></div>
+    <div class="stat-card"><div class="label">Más segura</div><div class="value v-green">C1</div><div class="detail">Top 3 ~83%</div></div>
+    <div class="stat-card"><div class="label">Más abierta</div><div class="value v-red">C7</div><div class="detail">Top 3 ~35%</div></div>
+    <div class="stat-card"><div class="label">Value más fuerte</div><div class="value v-gold">MAGNETO</div><div class="detail">C12 — yunta 80% + trainer 40%</div></div>
+    <div class="stat-card"><div class="label">Yegua más completa</div><div class="value v-gold">ALESS QUEEN</div><div class="detail">C4 — esfuerzo 89,7 + yunta 34,82%</div></div>
+  </div>
+
+  <div class="section-title">📈 Gráficos Interactivos (CSS puro — 100% offline)</div>
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h3>% 1er Lugar por Favorito (cada carrera)</h3>
+      <div class="bar-chart" id="chartFav"></div>
+    </div>
+    <div class="chart-card">
+      <h3>Nivel de Apertura por Carrera (Top 3 suma %)</h3>
+      <div class="bar-chart" id="chartApertura"></div>
+    </div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h3>Top 10 Value del Día (% Simulador)</h3>
+      <div class="hbar-chart" id="chartValue"></div>
+    </div>
+    <div class="chart-card">
+      <h3>Velocidad vs Esfuerzo Final (por ejemplar)</h3>
+      <div class="scatter-wrap" id="chartScatter"></div>
+    </div>
+  </div>
+
+  <div class="section-title">🏆 Ranking Global de los Ejemplares (Score Compuesto)</div>
+  <div class="toolbar">
+    <input type="text" id="searchGlobal" placeholder="🔍 Buscar ejemplar..." oninput="filterGlobal()">
+    <select id="filterCarrera" onchange="filterGlobal()"><option value="">Todas las carreras</option></select>
+    <select id="sortGlobal" onchange="filterGlobal()">
+      <option value="score">Ordenar por Score</option>
+      <option value="pct">Ordenar por % Simulador</option>
+      <option value="vel">Ordenar por Velocidad</option>
+      <option value="esf">Ordenar por Esfuerzo</option>
+      <option value="yunta">Ordenar por Yunta</option>
+    </select>
+  </div>
+  <div class="table-wrap">
+    <div class="table-scroll">
+      <table id="tableGlobal">
+        <thead><tr><th>#</th><th>Carrera</th><th>Ejemplar</th><th>Score</th><th>%Sim</th><th>Vel</th><th>Esf</th><th>Desac</th><th>Jockey</th><th>Trainer</th><th>Yunta</th><th>Traqueos</th></tr></thead>
+        <tbody id="tbodyGlobal"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-title">📊 Tabla Maestra Completa</div>
+  <div class="table-wrap">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>#</th><th>Dist</th><th>Cat</th><th>Ej</th><th>Prob%</th><th>Ganador Probable</th><th>%Sim</th><th>Value / Contradicción</th><th>%Sim</th><th>Frágil / Riesgo</th><th>Dato Clave</th></tr></thead>
+        <tbody id="tbodyMaestra"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-title">🏆 Podio del Día</div>
+  <div class="table-wrap">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Categoría</th><th>🥇 1º</th><th>🥈 2º</th><th>🥉 3º</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Carreras más seguras</td><td><span class="badge b-green">C1 — ENTRE PANAS (36,30%)</span></td><td><span class="badge b-green">C3 — NO TIME TO WAIT (29,70%)</span></td><td><span class="badge b-green">C4 — CHOSEN FACTOR (23,60%)</span></td></tr>
+          <tr><td class="strong">Carreras más abiertas</td><td><span class="badge b-red">C7 — top 3 ~35%</span></td><td><span class="badge b-orange">C11 — top 3 ~39,8%</span></td><td><span class="badge b-orange">C12 — top 3 ~40,1%</span></td></tr>
+          <tr><td class="strong">Value más fuerte</td><td><span class="badge b-gold">MAGNETO (C12) — 9,00%</span></td><td><span class="badge b-gold">LADY ESMERALDA (C7) — 12,20%</span></td><td><span class="badge b-gold">FEEDSTOCK (C9) — 3,70%</span></td></tr>
+          <tr><td class="strong">Favorito más frágil</td><td><span class="badge b-red">APTITUD (C8) — trainer 1,69%</span></td><td><span class="badge b-red">DON CACAYO (C9) — jockey 0%</span></td><td><span class="badge b-red">GRAN TORRENTE (C6) — esfuerzo 56,7</span></td></tr>
+          <tr><td class="strong">Mejor esfuerzo final</td><td><span class="badge b-blue">INDISTINCT CHATTER (C7) — 89,9</span></td><td><span class="badge b-blue">ALESS QUEEN (C4) — 89,7</span></td><td><span class="badge b-blue">SRTA. CARORA (C10) — 85,7</span></td></tr>
+          <tr><td class="strong">Mejor desaceleración</td><td><span class="badge b-blue">INDISTINCT CHATTER (C7) — 0,13</span></td><td><span class="badge b-blue">RIO UNARE (C8) — 0,21</span></td><td><span class="badge b-blue">MISS ATALANTA (C10) — 0,22</span></td></tr>
+          <tr><td class="strong">Mejor yunta</td><td><span class="badge b-gold">MAGNETO (C12) — 80,00%</span></td><td><span class="badge b-gold">MISS BONAIRE (C2) — 100%</span></td><td><span class="badge b-gold">MISTER BONAIRE (C6) — 100%</span></td></tr>
+          <tr><td class="strong">Mejor trainer</td><td><span class="badge b-purple">MAGNETO (C12) — 40,00%</span></td><td><span class="badge b-purple">NO TIME TO WAIT / MAMA BELLA (C3) — 22,75%</span></td><td><span class="badge b-purple">ALESS QUEEN (C4) — 22,75%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-title">🎯 Jugadas Recomendadas por Carrera</div>
+  <div class="table-wrap">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>#</th><th>Ganador</th><th>Exacta</th><th>Trifecta</th><th>Value / Riesgo</th></tr></thead>
+        <tbody id="tbodyJugadas"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-title">💎 Top 10 Value / Contradicciones</div>
+  <div class="value-grid" id="valueGrid"></div>
+
+  <div class="section-title">⚠️ Favoritos Frágiles / Riesgos</div>
+  <div class="value-grid" id="riskGrid"></div>
+
+  <div class="section-title">🏁 Conclusión Final</div>
+  <div class="value-card alert" style="border-left-width:6px;padding:22px;">
+    <p style="font-size:.95rem;line-height:1.7;">
+      <strong>Día de carreras abiertas</strong> (6 de 12 con top 3 &lt;50%). El <strong>valor real está en los índices físicos</strong> (esfuerzo final, desaceleración, yuntas excepcionales) más que en los porcentajes del simulador.
+      Los <strong>3 value más fuertes</strong> son <strong>MAGNETO (C12)</strong>, <strong>LADY ESMERALDA (C7)</strong> y <strong>FEEDSTOCK (C9)</strong>.
+      Los <strong>3 favoritos más frágiles</strong> son <strong>APTITUD (C8)</strong>, <strong>DON CACAYO (C9)</strong> y <strong>GRAN TORRENTE (C6)</strong>.
+      La <strong>yegua más completa del día</strong> es <strong>ALESS QUEEN (C4)</strong>.
+      La <strong>yunta más excepcional</strong> es <strong>MAGNETO (C12) con 80% + trainer 40%</strong>.
+      <br><br><em>Nota: Actualizado con los 5 ejemplares retirados (C2: #6, C3: #8, C4: #8, C7: #8 y #10). Porcentajes recalculados.</em>
+    </p>
+  </div>
+
+  <footer>🏇 Mega Resumen Ultra PRO — 12 Carreras · 29/11/2026 · 100% OFFLINE · Click en cualquier fila o tarjeta para ver ficha completa</footer>
+</div>
+
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+const CARRERAS = [
+  {n:1, dist:1300, cat:'Pot.Per/M2a', ej:7, probMax:80.53, top3:83, fav:'ENTRE PANAS', favPct:36.30, value:'TELEMACO', valuePct:24.30, risk:'—', riskPct:0, clave:'Mejor tiempo 80,42; desac. 0,30', ganador:'ENTRE PANAS (1)', exacta:'1 → 7/2', trifecta:'1-7-2', valueJugada:'TELEMACO (7)', retirados:[]},
+  {n:2, dist:1300, cat:'Pot.Per/H2a', ej:7, probMax:79.92, top3:69, fav:'MISS BONAIRE', favPct:29.50, value:'SATIRA', valuePct:0.80, risk:'—', riskPct:0, clave:'Yunta 100%; Mejor tiempo 79,52', ganador:'MISS BONAIRE (7)', exacta:'7 → 4/3', trifecta:'7-4-3', valueJugada:'SATIRA (1)', retirados:[6]},
+  {n:3, dist:1500, cat:'G-2/H4a+', ej:7, probMax:92.83, top3:66, fav:'NO TIME TO WAIT', favPct:29.70, value:'MAMA BELLA', valuePct:21.60, risk:'—', riskPct:0, clave:'Mejor esfuerzo 83,7; trainer 22,75%', ganador:'NO TIME TO WAIT (2)', exacta:'2 → 3/1', trifecta:'2-3-1', valueJugada:'MAMA BELLA (3)', retirados:[8]},
+  {n:4, dist:1400, cat:'G-2y3/H3a+', ej:7, probMax:85.17, top3:59, fav:'CHOSEN FACTOR', favPct:23.60, value:'ALESS QUEEN', valuePct:21.20, risk:'—', riskPct:0, clave:'Vel. 91,8; desv. 4,8 (consistente)', ganador:'CHOSEN FACTOR (6)', exacta:'6 → 5/7', trifecta:'6-5-7', valueJugada:'ALESS QUEEN (5)', retirados:[8]},
+  {n:5, dist:1200, cat:'RG-1/H3y4a', ej:9, probMax:75.14, top3:44, fav:'TRES ROSAS', favPct:19.00, value:'GYPSY QUEEN', valuePct:9.40, risk:'MEZCAL', riskPct:15.70, clave:'Yunta 21,43%; desv. 5,3', ganador:'TRES ROSAS (5)', exacta:'5 → 2/1', trifecta:'5-2-1', valueJugada:'GYPSY QUEEN (1)', retirados:[]},
+  {n:6, dist:1100, cat:'CL.Cañ.GI/E2a', ej:5, probMax:67.25, top3:71, fav:'MISTER BONAIRE', favPct:30.30, value:'JET FUEL', valuePct:7.60, risk:'GRAN TORRENTE', riskPct:32.90, clave:'Yunta 100%; Vel. 91,2; esfuerzo 89,1', ganador:'MISTER BONAIRE (5)', exacta:'5 → 2/3', trifecta:'5-2-3', valueJugada:'JET FUEL (3)', retirados:[]},
+  {n:7, dist:1300, cat:'Per/H3a', ej:11, probMax:81.79, top3:35, fav:'INDISTINCT CHATTER', favPct:7.10, value:'LADY ESMERALDA', valuePct:12.20, risk:'LARASTONE', riskPct:14.90, clave:'Retiros de Pastoreña y Reysgar abren la carrera. Lady Esmeralda es el nuevo Value.', ganador:'INDISTINCT CHATTER (5)', exacta:'5 → 12/9', trifecta:'5-12-9', valueJugada:'LADY ESMERALDA (12)', retirados:[8, 10]},
+  {n:8, dist:1200, cat:'RG-1a4/M6a+', ej:13, probMax:74.50, top3:43.5, fav:'APTITUD', favPct:17.40, value:'CHON BRADY', valuePct:0.60, risk:'APTITUD', riskPct:17.40, clave:'Mejor vel. 88,0; desv. 0,60 (CHON BRADY)', ganador:'APTITUD (13)', exacta:'13 → 10/5', trifecta:'13-10-5', valueJugada:'CHON BRADY (11)', retirados:[]},
+  {n:9, dist:1100, cat:'G-2/M5a+', ej:8, probMax:68.59, top3:47, fav:'FURETTO', favPct:14.80, value:'FEEDSTOCK', valuePct:3.70, risk:'DON CACAYO', riskPct:16.90, clave:'Esfuerzo 83,0 · desac. 0,28 · jockey 24,32%', ganador:'FURETTO (1)', exacta:'1 → 8/4', trifecta:'1-8-4', valueJugada:'FEEDSTOCK (7)', retirados:[]},
+  {n:10, dist:1100, cat:'CL.SEN.GIII/H2a', ej:12, probMax:67.63, top3:40, fav:'SRTA. CARORA', favPct:11.00, value:'MISS ATALANTA', valuePct:1.60, risk:'MECHA', riskPct:14.40, clave:'Esfuerzo 85,7 · jockey 24,32% · yunta 28,57%', ganador:'SRTA. CARORA (7)', exacta:'7 → 10/3', trifecta:'7-10-3', valueJugada:'MISS ATALANTA (9)', retirados:[]},
+  {n:11, dist:1200, cat:'G-1/H3y4a', ej:11, probMax:73.97, top3:39.8, fav:'CASTANA POWER', favPct:15.70, value:'BELLSONHERSHOES', valuePct:8.40, risk:'GRAND GALA', riskPct:11.50, clave:'Mejor tiempo 73,70; yunta 35,71% (CARORA\'S DREAM)', ganador:'CASTANA POWER (8)', exacta:'8 → 7/3', trifecta:'8-7-3', valueJugada:'BELLSONHERSHOES (9)', retirados:[]},
+  {n:12, dist:1200, cat:'G-1/M3y4a', ej:12, probMax:73.89, top3:40.1, fav:'MAGABURE', favPct:16.30, value:'MAGNETO', valuePct:9.00, risk:'—', riskPct:0, clave:'Yunta 80,00% · trainer 40,00% (MAGNETO)', ganador:'MAGABURE (12)', exacta:'12 → 8/10', trifecta:'12-8-10', valueJugada:'MAGNETO (2)', retirados:[]}
+];
+
+const EJEMPLARES = [
+  {c:1,pos:1,nom:'ENTRE PANAS',pct:36.30,vel:87.7,esf:75.5,des:0.30,joc:11.43,tra:17.17,yun:20.69,traq:4.2},
+  {c:1,pos:2,nom:'TELEMACO',pct:24.30,vel:60.0,esf:60.0,des:1.00,joc:15.06,tra:13.27,yun:6.45,traq:4.0},
+  {c:1,pos:3,nom:'KUPIDO',pct:22.10,vel:86.5,esf:68.6,des:0.54,joc:12.50,tra:16.58,yun:11.11,traq:4.0},
+  {c:1,pos:4,nom:'TORNADO DEL VALLE',pct:14.90,vel:80.9,esf:77.9,des:0.51,joc:0.00,tra:22.75,yun:0.00,traq:3.8},
+  {c:2,pos:1,nom:'MISS BONAIRE',pct:29.50,vel:60.0,esf:60.0,des:1.00,joc:16.89,tra:17.65,yun:100.00,traq:5.0},
+  {c:2,pos:2,nom:'SANTA PASION',pct:29.20,vel:60.0,esf:60.0,des:1.00,joc:16.80,tra:16.67,yun:18.18,traq:4.6},
+  {c:2,pos:3,nom:'MORE SILVER KISSES',pct:21.50,vel:60.0,esf:60.0,des:1.00,joc:15.06,tra:14.12,yun:0.00,traq:4.8},
+  {c:3,pos:1,nom:'NO TIME TO WAIT',pct:29.70,vel:82.6,esf:83.7,des:0.34,joc:16.89,tra:22.75,yun:23.91,traq:4.8},
+  {c:3,pos:2,nom:'MAMA BELLA',pct:21.60,vel:89.9,esf:81.2,des:0.44,joc:24.32,tra:22.75,yun:34.82,traq:4.0},
+  {c:3,pos:3,nom:'TRULY YOU',pct:15.20,vel:84.3,esf:79.7,des:0.23,joc:11.90,tra:14.12,yun:19.23,traq:3.0},
+  {c:3,pos:4,nom:'GRAND STICKER',pct:10.20,vel:90.0,esf:80.6,des:0.42,joc:16.13,tra:12.43,yun:16.67,traq:3.5},
+  {c:4,pos:1,nom:'CHOSEN FACTOR',pct:23.60,vel:91.8,esf:84.3,des:0.31,joc:16.80,tra:16.58,yun:24.49,traq:4.8},
+  {c:4,pos:2,nom:'ALESS QUEEN',pct:21.20,vel:90.9,esf:89.7,des:0.53,joc:24.32,tra:22.75,yun:34.82,traq:4.8},
+  {c:4,pos:3,nom:'STAR OF GOD',pct:20.10,vel:91.7,esf:84.2,des:0.49,joc:16.89,tra:13.37,yun:0.00,traq:4.0},
+  {c:4,pos:4,nom:'SIZZLE',pct:16.90,vel:84.4,esf:81.2,des:0.34,joc:9.39,tra:7.28,yun:26.67,traq:3.0},
+  {c:5,pos:1,nom:'TRES ROSAS',pct:19.00,vel:84.2,esf:74.3,des:0.53,joc:16.13,tra:16.58,yun:21.43,traq:2.5},
+  {c:5,pos:2,nom:'MEZCAL',pct:15.70,vel:80.6,esf:65.2,des:0.37,joc:0.00,tra:14.12,yun:0.00,traq:3.8},
+  {c:5,pos:3,nom:'GYPSY QUEEN',pct:9.40,vel:84.7,esf:79.6,des:0.42,joc:6.38,tra:14.12,yun:6.25,traq:3.5},
+  {c:5,pos:4,nom:'JULIETA',pct:12.80,vel:77.8,esf:64.0,des:0.44,joc:4.55,tra:9.43,yun:7.69,traq:3.8},
+  {c:6,pos:1,nom:'MISTER BONAIRE',pct:30.30,vel:91.2,esf:89.1,des:0.36,joc:24.32,tra:17.65,yun:100.00,traq:4.8},
+  {c:6,pos:2,nom:'GRAN TORRENTE',pct:32.90,vel:84.9,esf:56.7,des:0.49,joc:22.99,tra:19.51,yun:46.15,traq:3.8},
+  {c:6,pos:3,nom:'JET FUEL',pct:7.60,vel:88.3,esf:77.1,des:0.35,joc:14.12,tra:19.51,yun:16.22,traq:4.0},
+  {c:6,pos:4,nom:'AVIADOR MAG',pct:8.30,vel:75.8,esf:67.7,des:0.30,joc:13.55,tra:12.90,yun:0.00,traq:4.5},
+  {c:7,pos:1,nom:'INDISTINCT CHATTER',pct:7.10,vel:72.0,esf:89.9,des:0.13,joc:15.06,tra:14.12,yun:0.00,traq:3.7},
+  {c:7,pos:2,nom:'LADY ESMERALDA',pct:12.20,vel:60.0,esf:60.0,des:1.00,joc:24.32,tra:16.67,yun:15.91,traq:5.0},
+  {c:7,pos:3,nom:'LARASTONE',pct:14.90,vel:82.1,esf:71.2,des:0.46,joc:4.65,tra:14.12,yun:0.00,traq:3.0},
+  {c:7,pos:4,nom:'BEYONCE CHAMP',pct:12.10,vel:80.8,esf:76.6,des:0.45,joc:13.89,tra:12.43,yun:33.33,traq:3.5},
+  {c:8,pos:1,nom:'APTITUD',pct:17.40,vel:88.0,esf:66.0,des:0.55,joc:13.70,tra:1.69,yun:0.00,traq:3.7},
+  {c:8,pos:2,nom:'RIO UNARE',pct:14.20,vel:78.7,esf:83.8,des:0.21,joc:3.85,tra:9.09,yun:0.00,traq:3.6},
+  {c:8,pos:3,nom:'PARADIGMA',pct:11.80,vel:76.0,esf:71.9,des:1.05,joc:10.61,tra:0.00,yun:0.00,traq:3.2},
+  {c:8,pos:4,nom:'CHON BRADY',pct:0.60,vel:81.1,esf:78.0,des:0.24,joc:11.43,tra:10.09,yun:0.00,traq:3.5},
+  {c:9,pos:1,nom:'FURETTO',pct:14.80,vel:83.9,esf:82.2,des:0.30,joc:15.06,tra:13.27,yun:6.45,traq:3.5},
+  {c:9,pos:2,nom:'ZUCCHERO',pct:14.60,vel:86.6,esf:65.9,des:0.46,joc:5.56,tra:17.17,yun:8.33,traq:3.0},
+  {c:9,pos:3,nom:'VINICIUS JR.',pct:13.50,vel:83.0,esf:80.3,des:0.42,joc:22.99,tra:5.45,yun:0.00,traq:3.0},
+  {c:9,pos:4,nom:'FEEDSTOCK',pct:3.70,vel:81.5,esf:83.0,des:0.28,joc:24.32,tra:16.28,yun:0.00,traq:3.5},
+  {c:10,pos:1,nom:'PRINCESS BLACK',pct:14.40,vel:87.3,esf:70.2,des:0.41,joc:15.06,tra:7.28,yun:7.69,traq:4.0},
+  {c:10,pos:2,nom:'SRTA. CARORA',pct:11.00,vel:87.2,esf:85.7,des:0.34,joc:24.32,tra:17.17,yun:28.57,traq:4.0},
+  {c:10,pos:3,nom:'MECHA',pct:14.40,vel:60.0,esf:60.0,des:1.00,joc:16.80,tra:16.58,yun:24.49,traq:3.0},
+  {c:10,pos:4,nom:'ALTIVA',pct:3.30,vel:82.0,esf:82.6,des:0.35,joc:16.89,tra:16.67,yun:0.00,traq:3.0},
+  {c:10,pos:5,nom:'MISS ATALANTA',pct:1.60,vel:81.4,esf:80.1,des:0.22,joc:10.71,tra:15.56,yun:12.50,traq:3.6},
+  {c:11,pos:1,nom:'CASTANA POWER',pct:15.70,vel:86.9,esf:75.7,des:0.38,joc:12.10,tra:13.27,yun:22.22,traq:3.0},
+  {c:11,pos:2,nom:'CARORA\'S DREAM',pct:12.60,vel:85.0,esf:71.4,des:0.25,joc:12.24,tra:17.17,yun:35.71,traq:3.0},
+  {c:11,pos:3,nom:'GRAND GALA',pct:11.50,vel:87.6,esf:72.7,des:0.39,joc:0.00,tra:8.72,yun:0.00,traq:2.5},
+  {c:11,pos:4,nom:'BELLSONHERSHOES',pct:8.40,vel:87.6,esf:75.7,des:0.34,joc:15.06,tra:13.37,yun:22.73,traq:3.0},
+  {c:11,pos:5,nom:'DE GALA',pct:5.40,vel:85.8,esf:70.8,des:0.24,joc:4.65,tra:8.59,yun:3.57,traq:2.5},
+  {c:12,pos:1,nom:'MAGABURE',pct:16.30,vel:87.5,esf:80.1,des:0.34,joc:16.89,tra:17.17,yun:11.63,traq:4.0},
+  {c:12,pos:2,nom:'SHAWORD',pct:10.20,vel:91.2,esf:76.3,des:0.44,joc:12.10,tra:9.77,yun:18.42,traq:2.5},
+  {c:12,pos:3,nom:'ALKALINO',pct:13.60,vel:88.8,esf:76.2,des:0.35,joc:18.30,tra:14.08,yun:0.00,traq:4.2},
+  {c:12,pos:4,nom:'MAGNETO',pct:9.00,vel:86.4,esf:77.6,des:0.48,joc:16.80,tra:40.00,yun:80.00,traq:4.5}
+];
+
+function score(e) {
+  const desInv = (1 - e.des) * 100;
+  return (e.vel*0.25) + (e.esf*0.25) + (desInv*0.15) + (e.yun*0.15) + (e.joc*0.10) + (e.tra*0.10);
+}
+
+function chartColors(n) {
+  const pal = ['#38bdf8','#a78bfa','#34d399','#fbbf24','#f87171','#fb923c','#facc15','#22d3ee','#e879f9','#4ade80','#f472b6','#94a3b8'];
+  return pal[n % pal.length];
+}
+
+function renderBarChart(containerId, data, maxVal, colorFn) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+  data.forEach(d => {
+    const col = document.createElement('div');
+    col.className = 'bar-col';
+    const h = (d.value / maxVal) * 100;
+    const color = colorFn ? colorFn(d) : chartColors(d.i || 0);
+    col.innerHTML = '<div class="bar-val" style="color:'+color+'">'+d.value+'%</div><div class="bar-fill" style="height:'+h+'%;background:'+color+'" title="'+d.label+': '+d.value+'%"></div><div class="bar-label">'+d.label+'</div>';
+    container.appendChild(col);
+  });
+}
+
+renderBarChart('chartFav',
+  CARRERAS.map((c,i) => ({label:'C'+c.n, value:c.favPct, i})),
+  Math.max(...CARRERAS.map(c=>c.favPct)) * 1.15,
+  d => chartColors(d.i)
+);
+
+renderBarChart('chartApertura',
+  CARRERAS.map(c => ({label:'C'+c.n, value:c.top3})),
+  90,
+  d => d.value >= 65 ? '#34d399' : d.value >= 50 ? '#fbbf24' : '#f87171'
+);
+
+const values = [
+  {nom:'MAGNETO', c:12, pct:9.00, desc:'Yunta 80,00% + trainer 40,00% (los mejores de las 12 carreras), esfuerzo 77,6, traqueos 4,5.'},
+  {nom:'LADY ESMERALDA', c:7, pct:12.20, desc:'El retiro de Pastoreña la deja con vía libre. Tiene el mejor jockey (24,32%) y traqueos 5,0.'},
+  {nom:'FEEDSTOCK', c:9, pct:3.70, desc:'Mejor esfuerzo 83,0, mejor desaceleración 0,28, mejor jockey 24,32%.'},
+  {nom:'CHON BRADY', c:8, pct:0.60, desc:'2ª mejor desaceleración 0,24, esfuerzo 78,0, desv. 0,60 (consistencia casi perfecta).'},
+  {nom:'INDISTINCT CHATTER', c:7, pct:7.10, desc:'Mejor tiempo, mejor esfuerzo 89,9, mejor desaceleración 0,13.'},
+  {nom:'SRTA. CARORA', c:10, pct:11.00, desc:'Mejor esfuerzo 85,7, mejor jockey 24,32%, mejor yunta 28,57%.'},
+  {nom:'MISS ATALANTA', c:10, pct:1.60, desc:'Mejor desaceleración 0,22, esfuerzo 80,1, desv. 1,6.'},
+  {nom:'BELLSONHERSHOES', c:11, pct:8.40, desc:'Velocidad 87,6 (mejor), esfuerzo 75,7, desaceleración 0,34, jockey 15,06%, yunta 22,73%.'},
+  {nom:'JET FUEL', c:6, pct:7.60, desc:'2ª mejor velocidad 88,3, 2º mejor esfuerzo 77,1, mejor trainer 19,51%.'},
+  {nom:'ALESS QUEEN', c:4, pct:21.20, desc:'Mejor esfuerzo 89,7, mejor jockey 24,32%, mejor trainer 22,75%, mejor yunta 34,82%.'}
+];
+const chartValue = document.getElementById('chartValue');
+chartValue.innerHTML = '';
+values.forEach((v, i) => {
+  const w = (v.pct / 25) * 100;
+  const row = document.createElement('div');
+  row.className = 'hbar-row';
+  row.innerHTML = '<div class="hbar-name" title="'+v.nom+'">'+v.nom+'</div><div class="hbar-track"><div class="hbar-fill" style="width:'+w+'%;background:'+chartColors(i)+'"><span>'+v.pct.toFixed(2)+'%</span></div></div><div class="hbar-val">C'+v.c+'</div>';
+  chartValue.appendChild(row);
+});
+
+const scatter = document.getElementById('chartScatter');
+scatter.innerHTML = '';
+for (let i = 1; i < 5; i++) {
+  const gx = document.createElement('div'); gx.className = 'scatter-grid-x'; gx.style.top = (i * 20) + '%'; scatter.appendChild(gx);
+  const gy = document.createElement('div'); gy.className = 'scatter-grid-y'; gy.style.left = (i * 20) + '%'; scatter.appendChild(gy);
+}
+EJEMPLARES.forEach((e, i) => {
+  const x = ((e.vel - 55) / 40) * 100;
+  const y = ((e.esf - 50) / 45) * 100;
+  const dot = document.createElement('div');
+  dot.className = 'scatter-dot';
+  dot.style.left = x + '%';
+  dot.style.bottom = y + '%';
+  dot.style.background = chartColors(e.c);
+  dot.title = e.nom + ' (C' + e.c + ') — Vel: ' + e.vel + ' · Esf: ' + e.esf;
+  dot.onclick = () => openEjemplarModal(e);
+  scatter.appendChild(dot);
+});
+const xLbl = document.createElement('div'); xLbl.className = 'scatter-x-label'; xLbl.textContent = 'Índice Velocidad →'; scatter.appendChild(xLbl);
+const yLbl = document.createElement('div'); yLbl.className = 'scatter-y-label'; yLbl.textContent = '← Índice Esfuerzo Final'; scatter.appendChild(yLbl);
+const legend = document.createElement('div'); legend.className = 'legend';
+CARRERAS.forEach((c, i) => {
+  const item = document.createElement('div');
+  item.className = 'legend-item';
+  item.innerHTML = '<div class="legend-dot" style="background:'+chartColors(c.n)+'"></div>C'+c.n;
+  legend.appendChild(item);
+});
+scatter.parentElement.appendChild(legend);
+
+const tbodyMaestra = document.getElementById('tbodyMaestra');
+CARRERAS.forEach(c => {
+  const tr = document.createElement('tr');
+  tr.onclick = () => openCarreraModal(c.n);
+  const probClass = c.probMax >= 80 ? 'v-green' : c.probMax >= 75 ? 'v-yellow' : 'v-red';
+  const scrBadge = c.retirados.length > 0 ? '<span class="badge b-red" style="font-size:0.6rem;padding:2px 6px;margin-left:4px;">SCR</span>' : '';
+  tr.innerHTML = '<td class="strong">'+c.n+'</td><td>'+c.dist+'</td><td class="dim">'+c.cat+'</td><td class="num">'+c.ej+'</td><td class="num '+probClass+'">'+c.probMax+'%</td><td class="strong">'+c.fav+' '+scrBadge+'</td><td class="num">'+c.favPct.toFixed(2)+'%</td><td>'+c.value+'</td><td class="num">'+c.valuePct.toFixed(2)+'%</td><td>'+(c.risk === '—' ? '<span class="dim">—</span>' : '<span class="badge b-red">'+c.risk+'</span>')+'</td><td class="dim">'+c.clave+'</td>';
+  tbodyMaestra.appendChild(tr);
+});
+
+const tbodyJugadas = document.getElementById('tbodyJugadas');
+CARRERAS.forEach(c => {
+  const tr = document.createElement('tr');
+  const isValue = ['ALESS','INDISTINCT','CHON','FEEDSTOCK','MISS ATALANTA','MAGNETO','LADY ESMERALDA'].some(v => c.valueJugada.includes(v));
+  tr.innerHTML = '<td class="strong">'+c.n+'</td><td>'+c.ganador+'</td><td class="num">'+c.exacta+'</td><td class="num">'+c.trifecta+'</td><td>'+(isValue ? '<span class="badge b-gold">'+c.valueJugada+'</span>' : c.valueJugada)+'</td>';
+  tbodyJugadas.appendChild(tr);
+});
+
+const selectCarrera = document.getElementById('filterCarrera');
+for (let i=1; i<=12; i++) { const o = document.createElement('option'); o.value=i; o.textContent='Carrera '+i; selectCarrera.appendChild(o); }
+
+function renderGlobal() {
+  const search = document.getElementById('searchGlobal').value.toLowerCase();
+  const fC = document.getElementById('filterCarrera').value;
+  const sortBy = document.getElementById('sortGlobal').value;
+  let list = EJEMPLARES.map(e => ({...e, score: score(e)}));
+  if (fC) list = list.filter(e => e.c == fC);
+  if (search) list = list.filter(e => e.nom.toLowerCase().includes(search));
+  list.sort((a,b) => {
+    if (sortBy === 'pct') return b.pct - a.pct;
+    if (sortBy === 'vel') return b.vel - a.vel;
+    if (sortBy === 'esf') return b.esf - a.esf;
+    if (sortBy === 'yunta') return b.yun - a.yun;
+    return b.score - a.score;
+  });
+  const tbody = document.getElementById('tbodyGlobal');
+  tbody.innerHTML = '';
+  list.forEach((e, i) => {
+    const tr = document.createElement('tr');
+    tr.onclick = () => openEjemplarModal(e);
+    const scClass = e.score >= 75 ? 'v-green' : e.score >= 65 ? 'v-yellow' : 'v-red';
+    tr.innerHTML = '<td class="strong">'+(i+1)+'</td><td><span class="badge b-blue">C'+e.c+'</span></td><td class="strong">'+e.nom+'</td><td class="num '+scClass+'">'+e.score.toFixed(1)+'</td><td class="num">'+e.pct.toFixed(2)+'%</td><td class="num">'+e.vel.toFixed(1)+'</td><td class="num">'+e.esf.toFixed(1)+'</td><td class="num">'+e.des.toFixed(2)+'</td><td class="num">'+e.joc.toFixed(2)+'%</td><td class="num">'+e.tra.toFixed(2)+'%</td><td class="num">'+e.yun.toFixed(2)+'%</td><td class="num">'+e.traq.toFixed(1)+'</td>';
+    tbody.appendChild(tr);
+  });
+}
+function filterGlobal() { renderGlobal(); }
+renderGlobal();
+
+const valueGrid = document.getElementById('valueGrid');
+values.forEach(v => {
+  const div = document.createElement('div');
+  div.className = 'value-card';
+  div.onclick = () => openValueModal(v);
+  div.innerHTML = '<div class="vc-top"><span class="vc-name">'+v.nom+'</span><span class="vc-race">C'+v.c+'</span></div><div class="vc-pct v-gold">'+v.pct.toFixed(2)+'%</div><div class="vc-desc">'+v.desc+'</div>';
+  valueGrid.appendChild(div);
+});
+
+const risks = [
+  {nom:'APTITUD', c:8, pct:17.40, desc:'Mejor tiempo pero trainer 1,69% y yunta 0,00%.'},
+  {nom:'DON CACAYO', c:9, pct:16.90, desc:'Mejor tiempo pero jockey 0,00% y yunta 0,00%.'},
+  {nom:'GRAN TORRENTE', c:6, pct:32.90, desc:'Mayor % pero peor esfuerzo final del campo (56,7).'},
+  {nom:'MEZCAL', c:5, pct:15.70, desc:'Jockey 0,00% y yunta 0,00%.'},
+  {nom:'GRAND GALA', c:11, pct:11.50, desc:'Mejor velocidad 87,6 y mejor tiempo distancia, pero jockey 0,00%.'},
+  {nom:'LARASTONE', c:7, pct:14.90, desc:'Mayor % del campo pero jockey 4,65%.'}
+];
+const riskGrid = document.getElementById('riskGrid');
+risks.forEach(v => {
+  const div = document.createElement('div');
+  div.className = 'value-card risk';
+  div.onclick = () => openValueModal(v);
+  div.innerHTML = '<div class="vc-top"><span class="vc-name">'+v.nom+'</span><span class="vc-race">C'+v.c+'</span></div><div class="vc-pct v-red">'+v.pct.toFixed(2)+'%</div><div class="vc-desc">'+v.desc+'</div>';
+  riskGrid.appendChild(div);
+});
+
 function openCarreraModal(n) {
   const c = CARRERAS.find(x => x.n === n);
   if (!c) return;
   const ej = EJEMPLARES.filter(e => e.c === n);
-  const rows = ej.map(e => `<tr><td class="strong">${e.nom}</td><td class="num">${e.pct.toFixed(2)}%</td><td class="num">${e.vel.toFixed(1)}</td><td class="num">${e.esf.toFixed(1)}</td><td class="num">${e.des.toFixed(2)}</td></tr>`).join('');
+  let rows = '';
+  ej.forEach(e => {
+    rows += '<tr><td class="strong">'+e.nom+'</td><td class="num">'+e.pct.toFixed(2)+'%</td><td class="num">'+e.vel.toFixed(1)+'</td><td class="num">'+e.esf.toFixed(1)+'</td><td class="num">'+e.des.toFixed(2)+'</td></tr>';
+  });
   
   let warningHtml = '';
   if (c.retirados && c.retirados.length > 0) {
-    warningHtml = `<div style="background:rgba(248,113,113,.15);border:1px solid var(--red);padding:10px;border-radius:8px;margin-bottom:16px;font-size:0.85rem;color:var(--red);">
-      <strong>⚠️ ATENCIÓN - EJEMPLARES RETIRADOS:</strong> Los números ${c.retirados.join(', ')} no corren. Los porcentajes de esta carrera han sido recalculados.
-    </div>`;
+    warningHtml = '<div style="background:rgba(248,113,113,.15);border:1px solid var(--red);padding:10px;border-radius:8px;margin-bottom:16px;font-size:0.85rem;color:var(--red);"><strong>⚠️ ATENCIÓN - EJEMPLARES RETIRADOS:</strong> Los números '+c.retirados.join(', ')+' no corren. Los porcentajes de esta carrera han sido recalculados.</div>';
   }
 
-  document.getElementById('modalContent').innerHTML = `
-    <button class="modal-close" onclick="closeModal()">×</button>
-    <h2>Carrera ${c.n} — ${c.cat}</h2>
-    <div class="m-sub">${c.dist} m · Probable máx. ${c.probMax}% · Top 3 ~${c.top3}%</div>
-    ${warningHtml}
-    <div class="modal-grid">
-      <div class="modal-stat"><div class="ms-label">Ganador probable</div><div class="ms-value v-green">${c.fav}</div></div>
-      <div class="modal-stat"><div class="ms-label">% Simulador</div><div class="ms-value v-accent">${c.favPct.toFixed(2)}%</div></div>
-      <div class="modal-stat"><div class="ms-label">Value / Contradicción</div><div class="ms-value v-gold">${c.value}</div></div>
-      <div class="modal-stat"><div class="ms-label">Riesgo / Frágil</div><div class="ms-value v-red">${c.risk}</div></div>
-    </div>
-    <div class="modal-bar"><div class="mb-label"><span>Probable máxima</span><span>${c.probMax}%</span></div><div class="mb-track"><div class="mb-fill" style="width:${c.probMax}%;background:linear-gradient(90deg,var(--green),var(--accent))"></div></div></div>
-    <div class="modal-bar"><div class="mb-label"><span>Top 3 suma</span><span>${c.top3}%</span></div><div class="mb-track"><div class="mb-fill" style="width:${c.top3}%;background:linear-gradient(90deg,var(--yellow),var(--orange))"></div></div></div>
-    <p style="font-size:.85rem;color:var(--text-muted);margin:14px 0 10px"><strong>Dato clave:</strong> ${c.clave}</p>
-    <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:10px"><strong>Jugada:</strong> ${c.ganador} · Exacta ${c.exacta} · Trifecta ${c.trifecta} · Value: ${c.valueJugada}</p>
-    <h3 style="font-size:.9rem;margin:16px 0 8px;color:var(--accent)">Top ejemplares de la carrera</h3>
-    <table style="min-width:auto;font-size:.8rem"><thead><tr><th>Ejemplar</th><th>%Sim</th><th>Vel</th><th>Esf</th><th>Desac</th></tr></thead><tbody>${rows}</tbody></table>`;
+  let html = '<button class="modal-close" onclick="closeModal()">×</button>';
+  html += '<h2>Carrera '+c.n+' — '+c.cat+'</h2>';
+  html += '<div class="m-sub">'+c.dist+' m · Probable máx. '+c.probMax+'% · Top 3 ~'+c.top3+'%</div>';
+  html += warningHtml;
+  html += '<div class="modal-grid">';
+  html += '<div class="modal-stat"><div class="ms-label">Ganador probable</div><div class="ms-value v-green">'+c.fav+'</div></div>';
+  html += '<div class="modal-stat"><div class="ms-label">% Simulador</div><div class="ms-value v-accent">'+c.favPct.toFixed(2)+'%</div></div>';
+  html += '<div class="modal-stat"><div class="ms-label">Value / Contradicción</div><div class="ms-value v-gold">'+c.value+'</div></div>';
+  html += '<div class="modal-stat"><div class="ms-label">Riesgo / Frágil</div><div class="ms-value v-red">'+c.risk+'</div></div>';
+  html += '</div>';
+  html += '<div class="modal-bar"><div class="mb-label"><span>Probable máxima</span><span>'+c.probMax+'%</span></div><div class="mb-track"><div class="mb-fill" style="width:'+c.probMax+'%;background:linear-gradient(90deg,var(--green),var(--accent))"></div></div></div>';
+  html += '<div class="modal-bar"><div class="mb-label"><span>Top 3 suma</span><span>'+c.top3+'%</span></div><div class="mb-track"><div class="mb-fill" style="width:'+c.top3+'%;background:linear-gradient(90deg,var(--yellow),var(--orange))"></div></div></div>';
+  html += '<p style="font-size:.85rem;color:var(--text-muted);margin:14px 0 10px"><strong>Dato clave:</strong> '+c.clave+'</p>';
+  html += '<p style="font-size:.85rem;color:var(--text-muted);margin-bottom:10px"><strong>Jugada:</strong> '+c.ganador+' · Exacta '+c.exacta+' · Trifecta '+c.trifecta+' · Value: '+c.valueJugada+'</p>';
+  html += '<h3 style="font-size:.9rem;margin:16px 0 8px;color:var(--accent)">Top ejemplares de la carrera</h3>';
+  html += '<table style="min-width:auto;font-size:.8rem"><thead><tr><th>Ejemplar</th><th>%Sim</th><th>Vel</th><th>Esf</th><th>Desac</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  
+  document.getElementById('modalContent').innerHTML = html;
   document.getElementById('modal').classList.add('active');
 }
+
+function openEjemplarModal(e) {
+  const desInv = (1 - e.des) * 100;
+  const sc = score(e);
+  let html = '<button class="modal-close" onclick="closeModal()">×</button>';
+  html += '<h2>'+e.nom+'</h2>';
+  html += '<div class="m-sub">Carrera '+e.c+' · Score compuesto: <strong class="v-accent">'+sc.toFixed(1)+'</strong></div>';
+  html += '<div class="modal-grid">';
+  html += '<div class="modal-stat"><div class="ms-label">% Simulador</div><div class="ms-value v-accent">'+e.pct.toFixed(2)+'%</div></div>';
+  html += '<div class="modal-stat"><div class="ms-label">Velocidad</div><div class="ms-value">'+e.vel.toFixed(1)+'</div></div>';
+  html += '<div class="modal-stat"><div class="ms-label">Esfuerzo final</div><div class="ms-value">'+e.esf.toFixed(1)+'</div></div>';
+  html += '<div class="modal-stat"><div class="ms-label">Desaceleración</div><div class="ms-value">'+e.des.toFixed(2)+'</div></div>';
+  html += '<div class="modal-stat"><div class="ms-label">Jockey</div><div class="ms-value">'+e.joc.toFixed(2)+'%</div></div>';
+  html += '<div class="modal-stat"><div class="ms-label">Trainer</div><div class="ms-value">'+e.tra.toFixed(2)+'%</div></div>';
+  html += '<div class="modal-stat"><div class="ms-label">Yunta</div><div class="ms-value v-gold">'+e.yun.toFixed(2)+'%</div></div>';
+  html += '<div class="modal-stat"><div class="ms-label">Traqueos</div><div class="ms-value">'+e.traq.toFixed(1)+'</div></div>';
+  html += '</div>';
+  html += '<div class="modal-bar"><div class="mb-label"><span>Velocidad</span><span>'+e.vel.toFixed(1)+'</span></div><div class="mb-track"><div class="mb-fill" style="width:'+e.vel+'%;background:var(--accent)"></div></div></div>';
+  html += '<div class="modal-bar"><div class="mb-label"><span>Esfuerzo final</span><span>'+e.esf.toFixed(1)+'</span></div><div class="mb-track"><div class="mb-fill" style="width:'+e.esf+'%;background:var(--green)"></div></div></div>';
+  html += '<div class="modal-bar"><div class="mb-label"><span>Desaceleración (inverso)</span><span>'+desInv.toFixed(1)+'</span></div><div class="mb-track"><div class="mb-fill" style="width:'+desInv+'%;background:var(--accent2)"></div></div></div>';
+  html += '<div class="modal-bar"><div class="mb-label"><span>Yunta</span><span>'+e.yun.toFixed(2)+'%</span></div><div class="mb-track"><div class="mb-fill" style="width:'+Math.min(e.yun,100)+'%;background:var(--gold)"></div></div></div>';
+  html += '<div class="modal-bar"><div class="mb-label"><span>Jockey</span><span>'+e.joc.toFixed(2)+'%</span></div><div class="mb-track"><div class="mb-fill" style="width:'+Math.min(e.joc*4,100)+'%;background:var(--orange)"></div></div></div>';
+  html += '<div class="modal-bar"><div class="mb-label"><span>Trainer</span><span>'+e.tra.toFixed(2)+'%</span></div><div class="mb-track"><div class="mb-fill" style="width:'+Math.min(e.tra*2.5,100)+'%;background:var(--red)"></div></div></div>';
+  
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modal').classList.add('active');
+}
+
+function openValueModal(v) {
+  let html = '<button class="modal-close" onclick="closeModal()">×</button>';
+  html += '<h2>'+v.nom+'</h2>';
+  html += '<div class="m-sub">Carrera '+v.c+' · '+v.pct.toFixed(2)+'% de probabilidad según simulador</div>';
+  html += '<p style="font-size:.95rem;line-height:1.6;color:var(--text-muted);margin-top:12px">'+v.desc+'</p>';
+  html += '<p style="font-size:.85rem;color:var(--text-muted);margin-top:14px">💡 <strong>Tip:</strong> Este ejemplar tiene índices físicos o efectividades que el simulador no está reflejando completamente. Es un candidato a <strong>value</strong> si la cuota lo acompaña.</p>';
+  
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modal').classList.add('active');
+}
+
+function closeModal() { document.getElementById('modal').classList.remove('active'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function exportCSV() {
+  let csv = 'Carrera,Dist,Cat,Ejemplares,ProbMax,GanadorProbable,%Sim,Value,%Value,Riesgo,Clave,Retirados\n';
+  CARRERAS.forEach(c => {
+    csv += c.n+','+c.dist+','+c.cat+','+c.ej+','+c.probMax+',"'+c.fav+'",'+c.favPct+',"'+c.value+'",'+c.valuePct+',"'+c.risk+'","'+c.clave+'","'+c.retirados.join('-')+'"\n';
+  });
+  csv += '\n\nRANKING GLOBAL\nPos,Carrera,Ejemplar,Score,%Sim,Vel,Esf,Desac,Jockey,Trainer,Yunta,Traqueos\n';
+  const sorted = EJEMPLARES.map(e => ({...e, score: score(e)})).sort((a,b) => b.score - a.score);
+  sorted.forEach((e,i) => {
+    csv += (i+1)+',C'+e.c+',"'+e.nom+'",'+e.score.toFixed(1)+','+e.pct+','+e.vel+','+e.esf+','+e.des+','+e.joc+','+e.tra+','+e.yun+','+e.traq+'\n';
+  });
+  const blob = new Blob([csv], {type: 'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'mega_resumen_12_carreras.csv'; a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
