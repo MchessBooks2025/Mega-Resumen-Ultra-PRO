@@ -236,6 +236,17 @@
   <div class="section-title">⚠️ Favoritos Frágiles / Riesgos</div>
   <div class="value-grid" id="riskGrid"></div>
 
+  <!-- NUEVA SECCIÓN: EJERCICIOS MATUTINOS -->
+  <div class="section-title">🏃‍♂️ Ejercicios Matutinos Oficiales (INH) - Viernes 27/11/2026</div>
+  <div class="table-wrap">
+    <div class="table-scroll">
+      <table style="min-width: 100%; width: 100%;">
+        <thead><tr><th>Carrera</th><th>Ejemplar</th><th>Ejercicio Reportado</th><th>Jinete / Entrenador</th></tr></thead>
+        <tbody id="tbodyEjercicios"></tbody>
+      </table>
+    </div>
+  </div>
+
   <div class="section-title">🏁 Conclusión Final</div>
   <div class="value-card alert" style="border-left-width:6px;padding:22px;">
     <p style="font-size:.95rem;line-height:1.7;">
@@ -244,7 +255,7 @@
       Los <strong>3 favoritos más frágiles</strong> son <strong>APTITUD (C8)</strong>, <strong>DON CACAYO (C9)</strong> y <strong>GRAN TORRENTE (C6)</strong>.
       La <strong>yegua más completa del día</strong> es <strong>ALESS QUEEN (C4)</strong>.
       La <strong>yunta más excepcional</strong> es <strong>MAGNETO (C12) con 80% + trainer 40%</strong>.
-      <br><br><em>Nota: Actualizado con los 5 ejemplares retirados (C2: #6, C3: #8, C4: #8, C7: #8 y #10). Porcentajes recalculados.</em>
+      <br><br><em>Nota: Actualizado con los 5 ejemplares retirados (C2: #6, C3: #8, C4: #8, C7: #8 y #10). Porcentajes recalculados. Incluye Tomatiempos oficiales del INH.</em>
     </p>
   </div>
 
@@ -272,68 +283,68 @@ var CARRERAS = [
 ];
 
 var EJEMPLARES = [
-  {c:1,pos:1,nom:'ENTRE PANAS',pct:36.30,vel:87.7,esf:75.5,des:0.30,joc:11.43,tra:17.17,yun:20.69,traq:4.2,ejercicio:'Galopó 2 vueltas (EP) (+GR)'},
-  {c:1,pos:2,nom:'TELEMACO',pct:24.30,vel:60.0,esf:60.0,des:1.00,joc:15.06,tra:13.27,yun:6.45,traq:4.0,ejercicio:'Galopó 2 vueltas (EP) (con H.Lagoon Falls)'},
-  {c:1,pos:3,nom:'KUPIDO',pct:22.10,vel:86.5,esf:68.6,des:0.54,joc:12.50,tra:16.58,yun:11.11,traq:4.0,ejercicio:'No reportado'},
-  {c:1,pos:4,nom:'TORNADO DEL VALLE',pct:14.90,vel:80.9,esf:77.9,des:0.51,joc:0.00,tra:22.75,yun:0.00,traq:3.8,ejercicio:'Galopó 2 vueltas (EP) (-GR)'},
+  {c:1,pos:1,nom:'ENTRE PANAS',pct:36.30,vel:87.7,esf:75.5,des:0.30,joc:11.43,tra:17.17,yun:20.69,traq:4.2,ejercicio:'Galopó 2 vueltas (EP) (+GR)', jockey:'A.Garcia.P', trainer:'J.Garcia'},
+  {c:1,pos:2,nom:'TELEMACO',pct:24.30,vel:60.0,esf:60.0,des:1.00,joc:15.06,tra:13.27,yun:6.45,traq:4.0,ejercicio:'Galopó 2 vueltas (EP) (con H.Lagoon Falls)', jockey:'W.Montero', trainer:'F.Parilli T'},
+  {c:1,pos:3,nom:'KUPIDO',pct:22.10,vel:86.5,esf:68.6,des:0.54,joc:12.50,tra:16.58,yun:11.11,traq:4.0,ejercicio:'No reportado', jockey:'-', trainer:'-'},
+  {c:1,pos:4,nom:'TORNADO DEL VALLE',pct:14.90,vel:80.9,esf:77.9,des:0.51,joc:0.00,tra:22.75,yun:0.00,traq:3.8,ejercicio:'Galopó 2 vueltas (EP) (-GR)', jockey:'J.Lugo Jr.', trainer:'R.D`Angelo'},
   
-  {c:2,pos:1,nom:'MISS BONAIRE',pct:29.50,vel:60.0,esf:60.0,des:1.00,joc:16.89,tra:17.65,yun:100.00,traq:5.0,ejercicio:'No reportado'},
-  {c:2,pos:2,nom:'SANTA PASION',pct:29.20,vel:60.0,esf:60.0,des:1.00,joc:16.80,tra:16.67,yun:18.18,traq:4.6,ejercicio:'Galopó 2 vueltas (EP) (con H.Hush Now)'},
-  {c:2,pos:3,nom:'MORE SILVER KISSES',pct:21.50,vel:60.0,esf:60.0,des:1.00,joc:15.06,tra:14.12,yun:0.00,traq:4.8,ejercicio:'No reportado'},
+  {c:2,pos:1,nom:'MISS BONAIRE',pct:29.50,vel:60.0,esf:60.0,des:1.00,joc:16.89,tra:17.65,yun:100.00,traq:5.0,ejercicio:'No reportado', jockey:'-', trainer:'-'},
+  {c:2,pos:2,nom:'SANTA PASION',pct:29.20,vel:60.0,esf:60.0,des:1.00,joc:16.80,tra:16.67,yun:18.18,traq:4.6,ejercicio:'Galopó 2 vueltas (EP) (con H.Hush Now)', jockey:'W.Silva', trainer:'H.Correia Jr.'},
+  {c:2,pos:3,nom:'MORE SILVER KISSES',pct:21.50,vel:60.0,esf:60.0,des:1.00,joc:15.06,tra:14.12,yun:0.00,traq:4.8,ejercicio:'No reportado', jockey:'-', trainer:'-'},
   
-  {c:3,pos:1,nom:'NO TIME TO WAIT',pct:29.70,vel:82.6,esf:83.7,des:0.34,joc:16.89,tra:22.75,yun:23.91,traq:4.8,ejercicio:'Galopó 2 vueltas (EP)'},
-  {c:3,pos:2,nom:'MAMA BELLA',pct:21.60,vel:89.9,esf:81.2,des:0.44,joc:24.32,tra:22.75,yun:34.82,traq:4.0,ejercicio:'Galopó 2 vueltas (EP)'},
-  {c:3,pos:3,nom:'TRULY YOU',pct:15.20,vel:84.3,esf:79.7,des:0.23,joc:11.90,tra:14.12,yun:19.23,traq:3.0,ejercicio:'Galopó suave (EP)'},
-  {c:3,pos:4,nom:'GRAND STICKER',pct:10.20,vel:90.0,esf:80.6,des:0.42,joc:16.13,tra:12.43,yun:16.67,traq:3.5,ejercicio:'No reportado'},
+  {c:3,pos:1,nom:'NO TIME TO WAIT',pct:29.70,vel:82.6,esf:83.7,des:0.34,joc:16.89,tra:22.75,yun:23.91,traq:4.8,ejercicio:'Galopó 2 vueltas (EP)', jockey:'P.Gonzalez', trainer:'R.D`Angelo'},
+  {c:3,pos:2,nom:'MAMA BELLA',pct:21.60,vel:89.9,esf:81.2,des:0.44,joc:24.32,tra:22.75,yun:34.82,traq:4.0,ejercicio:'Galopó 2 vueltas (EP)', jockey:'J.Chacon', trainer:'R.D`Angelo'},
+  {c:3,pos:3,nom:'TRULY YOU',pct:15.20,vel:84.3,esf:79.7,des:0.23,joc:11.90,tra:14.12,yun:19.23,traq:3.0,ejercicio:'Galopó suave (EP)', jockey:'W.Ochoa', trainer:'C.L.Uzcategui'},
+  {c:3,pos:4,nom:'GRAND STICKER',pct:10.20,vel:90.0,esf:80.6,des:0.42,joc:16.13,tra:12.43,yun:16.67,traq:3.5,ejercicio:'No reportado', jockey:'-', trainer:'-'},
   
-  {c:4,pos:1,nom:'CHOSEN FACTOR',pct:23.60,vel:91.8,esf:84.3,des:0.31,joc:16.80,tra:16.58,yun:24.49,traq:4.8,ejercicio:'Galopó suave (EP)'},
-  {c:4,pos:2,nom:'ALESS QUEEN',pct:21.20,vel:90.9,esf:89.7,des:0.53,joc:24.32,tra:22.75,yun:34.82,traq:4.8,ejercicio:'Galopó 2 vueltas (EP)'},
-  {c:4,pos:3,nom:'STAR OF GOD',pct:20.10,vel:91.7,esf:84.2,des:0.49,joc:16.89,tra:13.37,yun:0.00,traq:4.0,ejercicio:'Galopó suave (EP)'},
-  {c:4,pos:4,nom:'SIZZLE',pct:16.90,vel:84.4,esf:81.2,des:0.34,joc:9.39,tra:7.28,yun:26.67,traq:3.0,ejercicio:'Galopó suave (EP)'},
+  {c:4,pos:1,nom:'CHOSEN FACTOR',pct:23.60,vel:91.8,esf:84.3,des:0.31,joc:16.80,tra:16.58,yun:24.49,traq:4.8,ejercicio:'Galopó suave (EP)', jockey:'L.Altuve', trainer:'G.Marquez'},
+  {c:4,pos:2,nom:'ALESS QUEEN',pct:21.20,vel:90.9,esf:89.7,des:0.53,joc:24.32,tra:22.75,yun:34.82,traq:4.8,ejercicio:'Galopó 2 vueltas (EP)', jockey:'J.Chacon', trainer:'R.D`Angelo'},
+  {c:4,pos:3,nom:'STAR OF GOD',pct:20.10,vel:91.7,esf:84.2,des:0.49,joc:16.89,tra:13.37,yun:0.00,traq:4.0,ejercicio:'Galopó suave (EP)', jockey:'L.Tovar', trainer:'O.Gonzalez'},
+  {c:4,pos:4,nom:'SIZZLE',pct:16.90,vel:84.4,esf:81.2,des:0.34,joc:9.39,tra:7.28,yun:26.67,traq:3.0,ejercicio:'Galopó suave (EP)', jockey:'J.Mendoza', trainer:'L.Peraza'},
   
-  {c:5,pos:1,nom:'TRES ROSAS',pct:19.00,vel:84.2,esf:74.3,des:0.53,joc:16.13,tra:16.58,yun:21.43,traq:2.5,ejercicio:'No reportado'},
-  {c:5,pos:2,nom:'MEZCAL',pct:15.70,vel:80.6,esf:65.2,des:0.37,joc:0.00,tra:14.12,yun:0.00,traq:3.8,ejercicio:'No reportado'},
-  {c:5,pos:3,nom:'GYPSY QUEEN',pct:9.40,vel:84.7,esf:79.6,des:0.42,joc:6.38,tra:14.12,yun:6.25,traq:3.5,ejercicio:'No reportado'},
-  {c:5,pos:4,nom:'GRAND SENSATION',pct:8.50,vel:80.1,esf:78.0,des:0.40,joc:13.89,tra:12.43,yun:33.33,traq:2.5,ejercicio:'Galopó 2 vueltas (ES)'},
+  {c:5,pos:1,nom:'TRES ROSAS',pct:19.00,vel:84.2,esf:74.3,des:0.53,joc:16.13,tra:16.58,yun:21.43,traq:2.5,ejercicio:'No reportado', jockey:'-', trainer:'-'},
+  {c:5,pos:2,nom:'MEZCAL',pct:15.70,vel:80.6,esf:65.2,des:0.37,joc:0.00,tra:14.12,yun:0.00,traq:3.8,ejercicio:'No reportado', jockey:'-', trainer:'-'},
+  {c:5,pos:3,nom:'GYPSY QUEEN',pct:9.40,vel:84.7,esf:79.6,des:0.42,joc:6.38,tra:14.12,yun:6.25,traq:3.5,ejercicio:'No reportado', jockey:'-', trainer:'-'},
+  {c:5,pos:4,nom:'GRAND SENSATION',pct:8.50,vel:80.1,esf:78.0,des:0.40,joc:13.89,tra:12.43,yun:33.33,traq:2.5,ejercicio:'Galopó 2 vueltas (ES)', jockey:'L.Gota', trainer:'J.Salvador'},
   
-  {c:6,pos:1,nom:'MISTER BONAIRE',pct:30.30,vel:91.2,esf:89.1,des:0.36,joc:24.32,tra:17.65,yun:100.00,traq:4.8,ejercicio:'Reconoció el aparato (EP)'},
-  {c:6,pos:2,nom:'GRAN TORRENTE',pct:32.90,vel:84.9,esf:56.7,des:0.49,joc:22.99,tra:19.51,yun:46.15,traq:3.8,ejercicio:'Reconoció el aparato (ES)'},
-  {c:6,pos:3,nom:'JET FUEL',pct:7.60,vel:88.3,esf:77.1,des:0.35,joc:14.12,tra:19.51,yun:16.22,traq:4.0,ejercicio:'Reconoció el aparato (EP) (+GR)'},
-  {c:6,pos:4,nom:'AVIADOR MAG',pct:8.30,vel:75.8,esf:67.7,des:0.30,joc:13.55,tra:12.90,yun:0.00,traq:4.5,ejercicio:'Galopó 2 vueltas (EP)'},
+  {c:6,pos:1,nom:'MISTER BONAIRE',pct:30.30,vel:91.2,esf:89.1,des:0.36,joc:24.32,tra:17.65,yun:100.00,traq:4.8,ejercicio:'Reconoció el aparato (EP)', jockey:'J.Lugo', trainer:'M.Naranjo'},
+  {c:6,pos:2,nom:'GRAN TORRENTE',pct:32.90,vel:84.9,esf:56.7,des:0.49,joc:22.99,tra:19.51,yun:46.15,traq:3.8,ejercicio:'Reconoció el aparato (ES)', jockey:'I.Pimentel.Jr', trainer:'I.Martinez'},
+  {c:6,pos:3,nom:'JET FUEL',pct:7.60,vel:88.3,esf:77.1,des:0.35,joc:14.12,tra:19.51,yun:16.22,traq:4.0,ejercicio:'Reconoció el aparato (EP) (+GR)', jockey:'V.Estrella', trainer:'I.Martinez'},
+  {c:6,pos:4,nom:'AVIADOR MAG',pct:8.30,vel:75.8,esf:67.7,des:0.30,joc:13.55,tra:12.90,yun:0.00,traq:4.5,ejercicio:'Galopó 2 vueltas (EP)', jockey:'G.Flores', trainer:'A.Regalado'},
   
-  {c:7,pos:1,nom:'INDISTINCT CHATTER',pct:7.10,vel:72.0,esf:89.9,des:0.13,joc:15.06,tra:14.12,yun:0.00,traq:3.7,ejercicio:'Galopó suave (EP)'},
-  {c:7,pos:2,nom:'LADY ESMERALDA',pct:12.20,vel:60.0,esf:60.0,des:1.00,joc:24.32,tra:16.67,yun:15.91,traq:5.0,ejercicio:'Galopó suave (EP)'},
-  {c:7,pos:3,nom:'LARASTONE',pct:14.90,vel:82.1,esf:71.2,des:0.46,joc:4.65,tra:14.12,yun:0.00,traq:3.0,ejercicio:'No reportado'},
-  {c:7,pos:4,nom:'BEYONCE CHAMP',pct:12.10,vel:80.8,esf:76.6,des:0.45,joc:13.89,tra:12.43,yun:33.33,traq:3.5,ejercicio:'Galopó suave (EP)'},
-  {c:7,pos:5,nom:'CHIARAROCK',pct:8.00,vel:74.2,esf:68.1,des:0.85,joc:12.10,tra:9.77,yun:18.42,traq:2.5,ejercicio:'Galoparon 2 vueltas apareados (EP)'},
+  {c:7,pos:1,nom:'INDISTINCT CHATTER',pct:7.10,vel:72.0,esf:89.9,des:0.13,joc:15.06,tra:14.12,yun:0.00,traq:3.7,ejercicio:'Galopó suave (EP)', jockey:'L.Lucena', trainer:'C.L.Uzcategui'},
+  {c:7,pos:2,nom:'LADY ESMERALDA',pct:12.20,vel:60.0,esf:60.0,des:1.00,joc:24.32,tra:16.67,yun:15.91,traq:5.0,ejercicio:'Galopó suave (EP)', jockey:'R.J.Quintero', trainer:'H.Correia Jr.'},
+  {c:7,pos:3,nom:'LARASTONE',pct:14.90,vel:82.1,esf:71.2,des:0.46,joc:4.65,tra:14.12,yun:0.00,traq:3.0,ejercicio:'No reportado', jockey:'-', trainer:'-'},
+  {c:7,pos:4,nom:'BEYONCE CHAMP',pct:12.10,vel:80.8,esf:76.6,des:0.45,joc:13.89,tra:12.43,yun:33.33,traq:3.5,ejercicio:'Galopó suave (EP)', jockey:'O.Medina', trainer:'J.Salvador'},
+  {c:7,pos:5,nom:'CHIARAROCK',pct:8.00,vel:74.2,esf:68.1,des:0.85,joc:12.10,tra:9.77,yun:18.42,traq:2.5,ejercicio:'Galoparon 2 vueltas apareados (EP)', jockey:'E.Rondon', trainer:'G.Rojas'},
   
-  {c:8,pos:1,nom:'APTITUD',pct:17.40,vel:88.0,esf:66.0,des:0.55,joc:13.70,tra:1.69,yun:0.00,traq:3.7,ejercicio:'Galopó 2 vueltas (EP)'},
-  {c:8,pos:2,nom:'RIO UNARE',pct:14.20,vel:78.7,esf:83.8,des:0.21,joc:3.85,tra:9.09,yun:0.00,traq:3.6,ejercicio:'No reportado'},
-  {c:8,pos:3,nom:'PARADIGMA',pct:11.80,vel:76.0,esf:71.9,des:1.05,joc:10.61,tra:0.00,yun:0.00,traq:3.2,ejercicio:'No reportado'},
-  {c:8,pos:4,nom:'CHON BRADY',pct:0.60,vel:81.1,esf:78.0,des:0.24,joc:11.43,tra:10.09,yun:0.00,traq:3.5,ejercicio:'Galopó suave (EP)'},
-  {c:8,pos:5,nom:'GABO WHITE',pct:10.00,vel:79.8,esf:77.9,des:0.47,joc:13.49,tra:14.94,yun:0.00,traq:3.0,ejercicio:'Galopó 2 vueltas (ES)'},
+  {c:8,pos:1,nom:'APTITUD',pct:17.40,vel:88.0,esf:66.0,des:0.55,joc:13.70,tra:1.69,yun:0.00,traq:3.7,ejercicio:'Galopó 2 vueltas (EP)', jockey:'F.Marquez', trainer:'J.Sanchez'},
+  {c:8,pos:2,nom:'RIO UNARE',pct:14.20,vel:78.7,esf:83.8,des:0.21,joc:3.85,tra:9.09,yun:0.00,traq:3.6,ejercicio:'No reportado', jockey:'-', trainer:'-'},
+  {c:8,pos:3,nom:'PARADIGMA',pct:11.80,vel:76.0,esf:71.9,des:1.05,joc:10.61,tra:0.00,yun:0.00,traq:3.2,ejercicio:'No reportado', jockey:'-', trainer:'-'},
+  {c:8,pos:4,nom:'CHON BRADY',pct:0.60,vel:81.1,esf:78.0,des:0.24,joc:11.43,tra:10.09,yun:0.00,traq:3.5,ejercicio:'Galopó suave (EP)', jockey:'R.Romero', trainer:'D.Guevara'},
+  {c:8,pos:5,nom:'GABO WHITE',pct:10.00,vel:79.8,esf:77.9,des:0.47,joc:13.49,tra:14.94,yun:0.00,traq:3.0,ejercicio:'Galopó 2 vueltas (ES)', jockey:'Fra.Velasquez', trainer:'J.D.Rivas'},
   
-  {c:9,pos:1,nom:'FURETTO',pct:14.80,vel:83.9,esf:82.2,des:0.30,joc:15.06,tra:13.27,yun:6.45,traq:3.5,ejercicio:'Galopó 2 vueltas (EP)'},
-  {c:9,pos:2,nom:'ZUCCHERO',pct:14.60,vel:86.6,esf:65.9,des:0.46,joc:5.56,tra:17.17,yun:8.33,traq:3.0,ejercicio:'Galopó suave (EP)'},
-  {c:9,pos:3,nom:'VINICIUS JR.',pct:13.50,vel:83.0,esf:80.3,des:0.42,joc:22.99,tra:5.45,yun:0.00,traq:3.0,ejercicio:'No reportado'},
-  {c:9,pos:4,nom:'FEEDSTOCK',pct:3.70,vel:81.5,esf:83.0,des:0.28,joc:24.32,tra:16.28,yun:0.00,traq:3.5,ejercicio:'No reportado'},
+  {c:9,pos:1,nom:'FURETTO',pct:14.80,vel:83.9,esf:82.2,des:0.30,joc:15.06,tra:13.27,yun:6.45,traq:3.5,ejercicio:'Galopó 2 vueltas (EP)', jockey:'E.Rivas', trainer:'F.Parilli'},
+  {c:9,pos:2,nom:'ZUCCHERO',pct:14.60,vel:86.6,esf:65.9,des:0.46,joc:5.56,tra:17.17,yun:8.33,traq:3.0,ejercicio:'Galopó suave (EP)', jockey:'A.Flores', trainer:'F.Parilli T'},
+  {c:9,pos:3,nom:'VINICIUS JR.',pct:13.50,vel:83.0,esf:80.3,des:0.42,joc:22.99,tra:5.45,yun:0.00,traq:3.0,ejercicio:'No reportado', jockey:'-', trainer:'-'},
+  {c:9,pos:4,nom:'FEEDSTOCK',pct:3.70,vel:81.5,esf:83.0,des:0.28,joc:24.32,tra:16.28,yun:0.00,traq:3.5,ejercicio:'No reportado', jockey:'-', trainer:'-'},
   
-  {c:10,pos:1,nom:'PRINCESS BLACK',pct:14.40,vel:87.3,esf:70.2,des:0.41,joc:15.06,tra:7.28,yun:7.69,traq:4.0,ejercicio:'Galopó 2 vueltas (EP)'},
-  {c:10,pos:2,nom:'SRTA. CARORA',pct:11.00,vel:87.2,esf:85.7,des:0.34,joc:24.32,tra:17.17,yun:28.57,traq:4.0,ejercicio:'Galopó suave (EP)'},
-  {c:10,pos:3,nom:'MECHA',pct:14.40,vel:60.0,esf:60.0,des:1.00,joc:16.80,tra:16.58,yun:24.49,traq:3.0,ejercicio:'No reportado'},
-  {c:10,pos:4,nom:'ALTIVA',pct:3.30,vel:82.0,esf:82.6,des:0.35,joc:16.89,tra:16.67,yun:0.00,traq:3.0,ejercicio:'Galopó 2 vueltas (EP)'},
-  {c:10,pos:5,nom:'MISS ATALANTA',pct:1.60,vel:81.4,esf:80.1,des:0.22,joc:10.71,tra:15.56,yun:12.50,traq:3.6,ejercicio:'No reportado'},
+  {c:10,pos:1,nom:'PRINCESS BLACK',pct:14.40,vel:87.3,esf:70.2,des:0.41,joc:15.06,tra:7.28,yun:7.69,traq:4.0,ejercicio:'Galopó 2 vueltas (EP)', jockey:'J.Mendoza', trainer:'L.Peraza'},
+  {c:10,pos:2,nom:'SRTA. CARORA',pct:11.00,vel:87.2,esf:85.7,des:0.34,joc:24.32,tra:17.17,yun:28.57,traq:4.0,ejercicio:'Galopó suave (EP)', jockey:'P.Delgado', trainer:'F.Parilli T'},
+  {c:10,pos:3,nom:'MECHA',pct:14.40,vel:60.0,esf:60.0,des:1.00,joc:16.80,tra:16.58,yun:24.49,traq:3.0,ejercicio:'No reportado', jockey:'-', trainer:'-'},
+  {c:10,pos:4,nom:'ALTIVA',pct:3.30,vel:82.0,esf:82.6,des:0.35,joc:16.89,tra:16.67,yun:0.00,traq:3.0,ejercicio:'Galopó 2 vueltas (EP)', jockey:'E.Gonzalez', trainer:'H.Correia Jr.'},
+  {c:10,pos:5,nom:'MISS ATALANTA',pct:1.60,vel:81.4,esf:80.1,des:0.22,joc:10.71,tra:15.56,yun:12.50,traq:3.6,ejercicio:'No reportado', jockey:'-', trainer:'-'},
   
-  {c:11,pos:1,nom:'CASTANA POWER',pct:15.70,vel:86.9,esf:75.7,des:0.38,joc:12.10,tra:13.27,yun:22.22,traq:3.0,ejercicio:'Galopó 2 vueltas (EP)'},
-  {c:11,pos:2,nom:'CARORA\'S DREAM',pct:12.60,vel:85.0,esf:71.4,des:0.25,joc:12.24,tra:17.17,yun:35.71,traq:3.0,ejercicio:'Galopó suave (EP)'},
-  {c:11,pos:3,nom:'GRAND GALA',pct:11.50,vel:87.6,esf:72.7,des:0.39,joc:0.00,tra:8.72,yun:0.00,traq:2.5,ejercicio:'No reportado'},
-  {c:11,pos:4,nom:'BELLSONHERSHOES',pct:8.40,vel:87.6,esf:75.7,des:0.34,joc:15.06,tra:13.37,yun:22.73,traq:3.0,ejercicio:'Galopó suave (ES) (+BB)'},
-  {c:11,pos:5,nom:'DE GALA',pct:5.40,vel:85.8,esf:70.8,des:0.24,joc:4.65,tra:8.59,yun:3.57,traq:2.5,ejercicio:'No reportado'},
+  {c:11,pos:1,nom:'CASTANA POWER',pct:15.70,vel:86.9,esf:75.7,des:0.38,joc:12.10,tra:13.27,yun:22.22,traq:3.0,ejercicio:'Galopó 2 vueltas (EP)', jockey:'Edw.Jaramillo', trainer:'F.Parilli'},
+  {c:11,pos:2,nom:'CARORA\'S DREAM',pct:12.60,vel:85.0,esf:71.4,des:0.25,joc:12.24,tra:17.17,yun:35.71,traq:3.0,ejercicio:'Galopó suave (EP)', jockey:'A.Chirinos', trainer:'F.Parilli T'},
+  {c:11,pos:3,nom:'GRAND GALA',pct:11.50,vel:87.6,esf:72.7,des:0.39,joc:0.00,tra:8.72,yun:0.00,traq:2.5,ejercicio:'No reportado', jockey:'-', trainer:'-'},
+  {c:11,pos:4,nom:'BELLSONHERSHOES',pct:8.40,vel:87.6,esf:75.7,des:0.34,joc:15.06,tra:13.37,yun:22.73,traq:3.0,ejercicio:'Galopó suave (ES) (+BB)', jockey:'L.Tovar', trainer:'O.Gonzalez'},
+  {c:11,pos:5,nom:'DE GALA',pct:5.40,vel:85.8,esf:70.8,des:0.24,joc:4.65,tra:8.59,yun:3.57,traq:2.5,ejercicio:'No reportado', jockey:'-', trainer:'-'},
   
-  {c:12,pos:1,nom:'MAGABURE',pct:16.30,vel:87.5,esf:80.1,des:0.34,joc:16.89,tra:17.17,yun:11.63,traq:4.0,ejercicio:'Galopó suave (ES)'},
-  {c:12,pos:2,nom:'SHAWORD',pct:10.20,vel:91.2,esf:76.3,des:0.44,joc:12.10,tra:9.77,yun:18.42,traq:2.5,ejercicio:'(EP) Sin detalle'},
-  {c:12,pos:3,nom:'ALKALINO',pct:13.60,vel:88.8,esf:76.2,des:0.35,joc:18.30,tra:14.08,yun:0.00,traq:4.2,ejercicio:'Galopó suave (EP)'},
-  {c:12,pos:4,nom:'MAGNETO',pct:9.00,vel:86.4,esf:77.6,des:0.48,joc:16.80,tra:40.00,yun:80.00,traq:4.5,ejercicio:'Galopó 2 vueltas (EP)'}
+  {c:12,pos:1,nom:'MAGABURE',pct:16.30,vel:87.5,esf:80.1,des:0.34,joc:16.89,tra:17.17,yun:11.63,traq:4.0,ejercicio:'Galopó suave (ES)', jockey:'J.Lugo Jr.', trainer:'F.Parilli T'},
+  {c:12,pos:2,nom:'SHAWORD',pct:10.20,vel:91.2,esf:76.3,des:0.44,joc:12.10,tra:9.77,yun:18.42,traq:2.5,ejercicio:'(EP) Sin detalle', jockey:'G.Betancourt', trainer:'G.Rojas'},
+  {c:12,pos:3,nom:'ALKALINO',pct:13.60,vel:88.8,esf:76.2,des:0.35,joc:18.30,tra:14.08,yun:0.00,traq:4.2,ejercicio:'Galopó suave (EP)', jockey:'R.Capriles', trainer:'A.S.Martinez'},
+  {c:12,pos:4,nom:'MAGNETO',pct:9.00,vel:86.4,esf:77.6,des:0.48,joc:16.80,tra:40.00,yun:80.00,traq:4.5,ejercicio:'Galopó 2 vueltas (EP)', jockey:'J.Aray', trainer:'H.Correia Jr.'}
 ];
 
 function score(e) {
@@ -438,6 +449,16 @@ CARRERAS.forEach(c => {
   const isValue = ['ALESS','INDISTINCT','CHON','FEEDSTOCK','MISS ATALANTA','MAGNETO','LADY ESMERALDA'].some(v => c.valueJugada.includes(v));
   tr.innerHTML = '<td class="strong">'+c.n+'</td><td>'+c.ganador+'</td><td class="num">'+c.exacta+'</td><td class="num">'+c.trifecta+'</td><td>'+(isValue ? '<span class="badge b-gold">'+c.valueJugada+'</span>' : c.valueJugada)+'</td>';
   tbodyJugadas.appendChild(tr);
+});
+
+// NUEVA SECCIÓN: RENDER EJERCICIOS
+const tbodyEjercicios = document.getElementById('tbodyEjercicios');
+EJEMPLARES.forEach(e => {
+  if (e.ejercicio && e.ejercicio !== 'No reportado') {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td class="strong">C'+e.c+'</td><td>'+e.nom+'</td><td class="v-accent">'+e.ejercicio+'</td><td class="dim">J: '+e.jockey+' / T: '+e.trainer+'</td>';
+    tbodyEjercicios.appendChild(tr);
+  }
 });
 
 const selectCarrera = document.getElementById('filterCarrera');
@@ -553,7 +574,7 @@ function openEjemplarModal(e) {
   html += '<div class="modal-bar"><div class="mb-label"><span>Yunta</span><span>'+e.yun.toFixed(2)+'%</span></div><div class="mb-track"><div class="mb-fill" style="width:'+Math.min(e.yun,100)+'%;background:var(--gold)"></div></div></div>';
   html += '<div class="modal-bar"><div class="mb-label"><span>Jockey</span><span>'+e.joc.toFixed(2)+'%</span></div><div class="mb-track"><div class="mb-fill" style="width:'+Math.min(e.joc*4,100)+'%;background:var(--orange)"></div></div></div>';
   html += '<div class="modal-bar"><div class="mb-label"><span>Trainer</span><span>'+e.tra.toFixed(2)+'%</span></div><div class="mb-track"><div class="mb-fill" style="width:'+Math.min(e.tra*2.5,100)+'%;background:var(--red)"></div></div></div>';
-  html += '<p style="font-size:.85rem;color:var(--text-muted);margin-top:16px;background:var(--surface2);padding:10px;border-radius:8px;"><strong>Ejercicio Matutino (INH):</strong><br>'+e.ejercicio+'</p>';
+  html += '<p style="font-size:.85rem;color:var(--text-muted);margin-top:16px;background:var(--surface2);padding:10px;border-radius:8px;"><strong>Ejercicio Matutino (INH):</strong><br>'+e.ejercicio+'<br><br><strong>Jinete:</strong> '+e.jockey+'<br><strong>Entrenador:</strong> '+e.trainer+'</p>';
   
   document.getElementById('modalContent').innerHTML = html;
   document.getElementById('modal').classList.add('active');
