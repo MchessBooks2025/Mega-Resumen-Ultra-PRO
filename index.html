@@ -3,26 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🏇 Mega Resumen Ultra PRO v2 — 16 Carreras | 13/12/2026</title>
+<title>🏇 Mega Resumen Ultra PRO v2.1 — 16 Carreras | 13/12/2026</title>
 <style>
-  :root{
-    --bg:#0b1220;--surface:#151f31;--surface2:#243044;--border:#334155;
-    --text:#f1f5f9;--text-muted:#94a3b8;--accent:#38bdf8;--accent2:#a78bfa;
-    --green:#34d399;--yellow:#fbbf24;--red:#f87171;--orange:#fb923c;--gold:#facc15;
-    --radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35);
-    --shadow-hover:0 12px 40px rgba(56,189,248,.18);
-  }
-  body.light{
-    --bg:#eef2f7;--surface:#ffffff;--surface2:#e2e8f0;--border:#cbd5e1;
-    --text:#0f172a;--text-muted:#64748b;--shadow:0 4px 24px rgba(0,0,0,.08);
-    --shadow-hover:0 12px 40px rgba(56,189,248,.15);
-  }
+  :root{--bg:#0b1220;--surface:#151f31;--surface2:#243044;--border:#334155;--text:#f1f5f9;--text-muted:#94a3b8;--accent:#38bdf8;--accent2:#a78bfa;--green:#34d399;--yellow:#fbbf24;--red:#f87171;--orange:#fb923c;--gold:#facc15;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.35);--shadow-hover:0 12px 40px rgba(56,189,248,.18)}
+  body.light{--bg:#eef2f7;--surface:#ffffff;--surface2:#e2e8f0;--border:#cbd5e1;--text:#0f172a;--text-muted:#64748b;--shadow:0 4px 24px rgba(0,0,0,.08);--shadow-hover:0 12px 40px rgba(56,189,248,.15)}
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding:20px;transition:background .25s,color .25s}
   .container{max-width:1700px;margin:0 auto}
-
-  /* HEADER */
   header{background:linear-gradient(135deg,#1e293b 0%,#0f172a 50%,#1e1b4b 100%);border-radius:var(--radius);padding:28px 32px;margin-bottom:20px;box-shadow:var(--shadow);position:relative;overflow:hidden;border:1px solid var(--border)}
   body.light header{background:linear-gradient(135deg,#e0f2fe 0%,#f1f5f9 50%,#ede9fe 100%)}
   header::before{content:'';position:absolute;top:-50%;right:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(56,189,248,.15) 0%,transparent 70%);border-radius:50%}
@@ -31,23 +19,15 @@
   .header-controls{position:absolute;top:20px;right:24px;display:flex;gap:8px;flex-wrap:wrap}
   .btn-ctrl{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:.78rem;font-weight:700;transition:.15s}
   .btn-ctrl:hover{transform:translateY(-1px);border-color:var(--accent);box-shadow:0 4px 12px rgba(56,189,248,.2)}
-
-  /* STATS GRID */
   .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
   .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);transition:.2s}
   .stat-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow-hover)}
   .stat-card .label{font-size:.68rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);font-weight:700}
   .stat-card .value{font-size:1.65rem;font-weight:800;margin-top:4px;letter-spacing:-.5px}
   .stat-card .detail{font-size:.75rem;color:var(--text-muted);margin-top:2px}
-
-  /* COLORS */
   .v-green{color:var(--green)}.v-yellow{color:var(--yellow)}.v-red{color:var(--red)}.v-accent{color:var(--accent)}.v-gold{color:var(--gold)}.v-purple{color:var(--accent2)}.v-orange{color:var(--orange)}
-
-  /* SECTION TITLE */
   .section-title{font-size:1.1rem;font-weight:800;margin:28px 0 14px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
   .section-title::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,var(--border),transparent)}
-
-  /* RACE NAVIGATOR */
   .race-nav{display:flex;gap:6px;overflow-x:auto;padding:10px 4px;margin-bottom:14px;scrollbar-width:thin}
   .race-nav::-webkit-scrollbar{height:6px}
   .race-nav::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
@@ -60,8 +40,6 @@
   .race-chip.diff-media .dot{background:var(--yellow)}
   .race-chip.diff-segura .dot{background:var(--green)}
   .race-chip.diff-facil .dot{background:var(--gold)}
-
-  /* TABLE */
   .table-wrap{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px}
   .table-scroll{overflow-x:auto;max-height:78vh;overflow-y:auto}
   table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:900px}
@@ -75,8 +53,6 @@
   tbody tr:last-child td{border-bottom:none}
   tbody tr.winner-row td{background:rgba(250,204,21,.08)}
   tbody tr.winner-row:hover td{background:rgba(250,204,21,.15)}
-
-  /* BADGES */
   .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.65rem;font-weight:800;letter-spacing:.3px;white-space:nowrap}
   .b-green{background:rgba(52,211,153,.15);color:var(--green)}
   .b-yellow{background:rgba(251,191,36,.15);color:var(--yellow)}
@@ -86,12 +62,9 @@
   .b-orange{background:rgba(251,146,60,.15);color:var(--orange)}
   .b-gold{background:rgba(250,204,21,.15);color:var(--gold)}
   .b-new{background:rgba(167,139,250,.2);color:var(--accent2);border:1px solid rgba(167,139,250,.4)}
-
   .num{font-variant-numeric:tabular-nums;font-weight:700}
   .dim{color:var(--text-muted);font-size:.72rem}
   .strong{font-weight:800}
-
-  /* FILTERS */
   .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
   .filter-chip{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.75rem;font-weight:700;color:var(--text-muted);transition:.15s}
   .filter-chip:hover{border-color:var(--accent);color:var(--text)}
@@ -100,8 +73,6 @@
   .toolbar input,.toolbar select{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:10px;font-size:.82rem;outline:none;transition:.15s}
   .toolbar input:focus,.toolbar select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.15)}
   .toolbar input{flex:1;min-width:200px}
-
-  /* VALUE CARDS */
   .value-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:18px}
   .value-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--green);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);transition:.2s;cursor:pointer}
   .value-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-left-color:var(--accent)}
@@ -112,23 +83,16 @@
   .value-card .vc-race{font-size:.65rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;background:var(--surface2);padding:2px 8px;border-radius:999px}
   .value-card .vc-pct{font-size:1.35rem;font-weight:800;letter-spacing:-.5px}
   .value-card .vc-desc{font-size:.75rem;color:var(--text-muted);margin-top:4px;line-height:1.45}
-
-  /* CHARTS */
   .chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:16px;margin-bottom:18px}
   .chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
   .chart-card h3{font-size:.9rem;font-weight:800;margin-bottom:14px;color:var(--accent);display:flex;justify-content:space-between;align-items:center}
   .chart-card h3 small{font-weight:600;color:var(--text-muted);font-size:.7rem}
-
-  /* SVG Chart */
   .svg-chart{width:100%;height:220px;display:block}
   .svg-chart .bar{transition:opacity .2s,transform .2s;cursor:pointer;transform-origin:center bottom}
   .svg-chart .bar:hover{opacity:.85}
   .svg-chart .bar-label{font-size:9px;fill:var(--text-muted);font-weight:700}
   .svg-chart .bar-value{font-size:9px;fill:var(--text);font-weight:800}
   .svg-chart .grid-line{stroke:var(--border);stroke-width:1;stroke-dasharray:3 3}
-  .svg-chart .axis-line{stroke:var(--border);stroke-width:1.5}
-
-  /* Horizontal bars */
   .hbar-chart{display:flex;flex-direction:column;gap:8px}
   .hbar-row{display:grid;grid-template-columns:130px 1fr 50px;align-items:center;gap:8px;cursor:pointer;padding:4px 0;border-radius:6px;transition:.15s}
   .hbar-row:hover{background:rgba(56,189,248,.06)}
@@ -137,8 +101,6 @@
   .hbar-fill{height:100%;border-radius:999px;transition:width .7s ease;display:flex;align-items:center;padding-left:8px}
   .hbar-fill span{font-size:.62rem;font-weight:800;color:#0f172a}
   .hbar-val{font-size:.72rem;font-weight:800;text-align:right;color:var(--text)}
-
-  /* SCATTER */
   .scatter-wrap{position:relative;height:280px;border-left:2px solid var(--border);border-bottom:2px solid var(--border);margin:8px 0 24px 28px}
   .scatter-dot{position:absolute;width:12px;height:12px;border-radius:50%;transform:translate(-50%,50%);transition:.15s;cursor:pointer;border:2px solid rgba(255,255,255,.2)}
   .scatter-dot:hover{transform:translate(-50%,50%) scale(1.8);z-index:10;border-color:#fff;box-shadow:0 0 12px currentColor}
@@ -148,13 +110,9 @@
   .scatter-grid-x,.scatter-grid-y{position:absolute;background:rgba(148,163,184,.1)}
   .scatter-grid-x{width:100%;height:1px;left:0}
   .scatter-grid-y{height:100%;width:1px;top:0}
-
-  /* LEGEND */
   .legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:.68rem}
   .legend-item{display:flex;align-items:center;gap:5px;color:var(--text-muted)}
   .legend-dot{width:8px;height:8px;border-radius:50%}
-
-  /* MODAL */
   .modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);z-index:1000;align-items:center;justify-content:center;padding:16px;animation:fadeIn .2s ease}
   .modal-overlay.active{display:flex}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -164,85 +122,43 @@
   .modal-close:hover{background:var(--red);color:white;transform:rotate(90deg)}
   .modal h2{font-size:1.35rem;font-weight:800;margin-bottom:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
   .modal .m-sub{color:var(--text-muted);font-size:.82rem;margin-bottom:16px}
-
-  /* MODAL TABS */
   .m-tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--border);overflow-x:auto}
   .m-tab{background:transparent;border:none;color:var(--text-muted);padding:8px 14px;cursor:pointer;font-size:.8rem;font-weight:700;border-bottom:2px solid transparent;transition:.15s;white-space:nowrap}
   .m-tab:hover{color:var(--text)}
   .m-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
   .m-panel{display:none}
   .m-panel.active{display:block}
-
-  /* MODAL GRID */
   .modal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:16px}
   .modal-stat{background:var(--surface2);border-radius:10px;padding:10px;border:1px solid var(--border)}
   .modal-stat .ms-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.7px;color:var(--text-muted);font-weight:700}
   .modal-stat .ms-value{font-size:1.1rem;font-weight:800;margin-top:2px}
-
-  /* MODAL BARS */
   .modal-bar{margin-bottom:10px}
   .modal-bar .mb-label{display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:3px}
   .modal-bar .mb-track{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden}
   .modal-bar .mb-fill{height:100%;border-radius:999px;transition:width .5s ease}
-
-  /* ALERT */
   .alert-box{background:rgba(248,113,113,.1);border:1px solid var(--red);color:var(--red);padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:.82rem}
   .info-box{background:rgba(56,189,248,.08);border:1px solid var(--accent);color:var(--text);padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:.82rem;line-height:1.5}
-
-  /* TOAST */
   .toast-container{position:fixed;bottom:20px;right:20px;z-index:2000;display:flex;flex-direction:column;gap:8px}
   .toast{background:var(--surface2);color:var(--text);padding:12px 18px;border-radius:10px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:.82rem;font-weight:600;animation:toastIn .3s ease;display:flex;align-items:center;gap:8px;max-width:320px}
   .toast.success{border-left:3px solid var(--green)}
   .toast.error{border-left:3px solid var(--red)}
   @keyframes toastIn{from{transform:translateX(400px);opacity:0}to{transform:translateX(0);opacity:1}}
-
-  /* FOOTER */
   footer{text-align:center;padding:20px;color:var(--text-muted);font-size:.78rem;border-top:1px solid var(--border);margin-top:24px}
-
-  /* MOBILE CARDS */
-  .cards-view{display:none}
-  @media (max-width:780px){
-    body{padding:10px}
-    header{padding:20px}
-    .header-controls{position:static;margin-top:12px}
-    .chart-grid{grid-template-columns:1fr}
-    .hbar-row{grid-template-columns:100px 1fr 44px}
-    table{font-size:.75rem}
-    .hide-mobile{display:none}
-  }
-
-  /* PRINT */
-  @media print{
-    body{background:#fff;color:#000;padding:0}
-    header,.header-controls,.race-nav,.toolbar,.filters,.btn-ctrl,.modal-overlay,.toast-container{display:none!important}
-    .card,.table-wrap,.value-card,.chart-card,.stat-card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
-    .chart-grid{grid-template-columns:1fr 1fr}
-    table{font-size:.7rem}
-    thead th{background:#0f4b39!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .section-title::after{display:none}
-    .stat-card,.value-card,.chart-card{page-break-inside:avoid}
-    .badge{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  }
-
-  /* FOCUS */
+  @media (max-width:780px){body{padding:10px}header{padding:20px}.header-controls{position:static;margin-top:12px}.chart-grid{grid-template-columns:1fr}.hbar-row{grid-template-columns:100px 1fr 44px}table{font-size:.75rem}}
+  @media print{body{background:#fff;color:#000;padding:0}header,.header-controls,.race-nav,.toolbar,.filters,.btn-ctrl,.modal-overlay,.toast-container{display:none!important}.card,.table-wrap,.value-card,.chart-card,.stat-card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}.chart-grid{grid-template-columns:1fr 1fr}table{font-size:.7rem}thead th{background:#0f4b39!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.section-title::after{display:none}.stat-card,.value-card,.chart-card{page-break-inside:avoid}.badge{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-
-  /* SKELETON */
-  .skeleton{background:linear-gradient(90deg,var(--surface2) 25%,#3a4a61 50%,var(--surface2) 75%);background-size:200% 100%;animation:skeleton 1.5s infinite}
-  @keyframes skeleton{0%{background-position:200% 0}100%{background-position:-200% 0}}
 </style>
 </head>
 <body>
 <div class="container">
-
   <header>
     <div class="header-controls">
       <button class="btn-ctrl" onclick="toggleTheme()" title="Cambiar tema">🌓 Tema</button>
       <button class="btn-ctrl" onclick="exportCSV()" title="Exportar CSV">📤 CSV</button>
       <button class="btn-ctrl" onclick="window.print()" title="Imprimir / PDF">🖨️ PDF</button>
     </div>
-    <h1>🏇 Mega Resumen Ultra PRO v2</h1>
-    <p class="subtitle">13/12/2026 · La Rinconada · 16 carreras · Solo participantes · Probabilidades vía <strong>softmax de tiempo proyectado</strong> · <strong>Click en cualquier fila o tarjeta para ficha completa</strong></p>
+    <h1>🏇 Mega Resumen Ultra PRO v2.1</h1>
+    <p class="subtitle">13/12/2026 · La Rinconada · 16 carreras · Solo participantes · <strong>Value unificado en las 3 secciones</strong> · <strong>Click en cualquier fila o tarjeta para ficha completa</strong></p>
   </header>
 
   <div class="stats-grid" id="statsGrid"></div>
@@ -252,24 +168,12 @@
 
   <div class="section-title">📈 Gráficos Interactivos</div>
   <div class="chart-grid">
-    <div class="chart-card">
-      <h3>Probabilidad del Favorito <small>% real derivado del tiempo</small></h3>
-      <svg class="svg-chart" id="chartFav" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid meet"></svg>
-    </div>
-    <div class="chart-card">
-      <h3>Índice de Apertura <small>suma top-3 (menor = más abierta)</small></h3>
-      <svg class="svg-chart" id="chartApertura" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid meet"></svg>
-    </div>
+    <div class="chart-card"><h3>Probabilidad del Favorito <small>% real derivado del tiempo</small></h3><svg class="svg-chart" id="chartFav" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="chart-card"><h3>Índice de Apertura <small>suma top-3 (menor = más abierta)</small></h3><svg class="svg-chart" id="chartApertura" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid meet"></svg></div>
   </div>
   <div class="chart-grid">
-    <div class="chart-card">
-      <h3>Top 10 Value del Día <small>prob. real − prob. esperada</small></h3>
-      <div class="hbar-chart" id="chartValue"></div>
-    </div>
-    <div class="chart-card">
-      <h3>Velocidad vs Esfuerzo Final</h3>
-      <div class="scatter-wrap" id="chartScatter"></div>
-    </div>
+    <div class="chart-card"><h3>Top 10 Value del Día <small>prob. real − prob. esperada</small></h3><div class="hbar-chart" id="chartValue"></div></div>
+    <div class="chart-card"><h3>Velocidad vs Esfuerzo Final</h3><div class="scatter-wrap" id="chartScatter"></div></div>
   </div>
 
   <div class="section-title">🏆 Ranking Global</div>
@@ -288,18 +192,10 @@
   <div class="table-wrap"><div class="table-scroll">
     <table id="tableGlobal">
       <thead><tr>
-        <th data-sort="rank">#</th>
-        <th data-sort="race">Carrera</th>
-        <th data-sort="name">Ejemplar</th>
-        <th data-sort="score">Score</th>
-        <th data-sort="prob">Prob%</th>
-        <th data-sort="vel">Vel</th>
-        <th data-sort="esf">Esf</th>
-        <th data-sort="des">Desac</th>
-        <th data-sort="jockey">Jockey</th>
-        <th data-sort="trainer">Trainer</th>
-        <th data-sort="yunta">Yunta</th>
-        <th data-sort="traq">Traqueos</th>
+        <th data-sort="rank">#</th><th data-sort="race">Carrera</th><th data-sort="name">Ejemplar</th>
+        <th data-sort="score">Score</th><th data-sort="prob">Prob%</th><th data-sort="vel">Vel</th>
+        <th data-sort="esf">Esf</th><th data-sort="des">Desac</th><th data-sort="jockey">Jockey</th>
+        <th data-sort="trainer">Trainer</th><th data-sort="yunta">Yunta</th><th data-sort="traq">Traqueos</th>
       </tr></thead>
       <tbody id="tbodyGlobal"></tbody>
     </table>
@@ -308,25 +204,20 @@
   <div class="section-title">📊 Tabla Maestra</div>
   <div class="table-wrap"><div class="table-scroll">
     <table>
-      <thead><tr>
-        <th>#</th><th>Dist</th><th>Ej</th><th>Dificultad</th><th>Ganador</th><th>Prob%</th><th>Value</th><th>Prob%</th><th>Riesgo</th><th>Dato clave</th>
-      </tr></thead>
+      <thead><tr><th>#</th><th>Dist</th><th>Ej</th><th>Dificultad</th><th>Ganador</th><th>Prob%</th><th>Value</th><th>Prob%</th><th>Riesgo</th><th>Dato clave</th></tr></thead>
       <tbody id="tbodyMaestra"></tbody>
     </table>
   </div></div>
 
   <div class="section-title">🏆 Podio del Día</div>
   <div class="table-wrap"><div class="table-scroll">
-    <table style="min-width:100%">
-      <thead><tr><th>Categoría</th><th>🥇 1º</th><th>🥈 2º</th><th>🥉 3º</th></tr></thead>
-      <tbody id="tbodyPodio"></tbody>
-    </table>
+    <table style="min-width:100%"><thead><tr><th>Categoría</th><th>🥇 1º</th><th>🥈 2º</th><th>🥉 3º</th></tr></thead><tbody id="tbodyPodio"></tbody></table>
   </div></div>
 
   <div class="section-title">🎯 Jugadas Recomendadas</div>
   <div class="table-wrap"><div class="table-scroll">
     <table>
-      <thead><tr><th>#</th><th>Ganador</th><th>Exacta</th><th>Trifecta</th><th>Value</th></tr></thead>
+      <thead><tr><th>#</th><th>Ganador</th><th>Exacta</th><th>Trifecta</th><th>Value (prob − esperada)</th></tr></thead>
       <tbody id="tbodyJugadas"></tbody>
     </table>
   </div></div>
@@ -338,28 +229,18 @@
   <div class="value-grid" id="riskGrid"></div>
 
   <div class="section-title">🏃‍♂️ Ejercicios Matutinos (INH) — 13/12/2026</div>
-  <div class="toolbar">
-    <input type="text" id="searchTraining" placeholder="🔍 Filtrar ejercicio, jinete o entrenador..." oninput="filterTraining()">
-  </div>
+  <div class="toolbar"><input type="text" id="searchTraining" placeholder="🔍 Filtrar ejercicio, jinete o entrenador..." oninput="filterTraining()"></div>
   <div class="table-wrap"><div class="table-scroll">
-    <table style="min-width:100%">
-      <thead><tr><th>Carrera</th><th>Ejemplar</th><th>Pace</th><th>Ejercicio</th><th>Jinete / Entrenador</th></tr></thead>
-      <tbody id="tbodyEjercicios"></tbody>
-    </table>
+    <table style="min-width:100%"><thead><tr><th>Carrera</th><th>Ejemplar</th><th>Pace</th><th>Ejercicio</th><th>Jinete / Entrenador</th></tr></thead><tbody id="tbodyEjercicios"></tbody></table>
   </div></div>
 
   <div class="section-title">🏁 Conclusión Final</div>
-  <div class="value-card alert" style="border-left-width:5px;padding:20px">
-    <p style="font-size:.92rem;line-height:1.7" id="conclusionTexto"></p>
-  </div>
+  <div class="value-card alert" style="border-left-width:5px;padding:20px"><p style="font-size:.92rem;line-height:1.7" id="conclusionTexto"></p></div>
 
-  <footer>🏇 Mega Resumen Ultra PRO v2 · 16 carreras · 13/12/2026 · 100% offline · Click en filas y tarjetas para ficha completa</footer>
+  <footer>🏇 Mega Resumen Ultra PRO v2.1 · 16 carreras · 13/12/2026 · 100% offline · Value unificado en las 3 secciones</footer>
 </div>
 
-<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal" id="modalContent"></div>
-</div>
-
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalContent"></div></div>
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
@@ -597,7 +478,6 @@ var RACES = [
 ]}
 ];
 
-/* EJERCICIOS MATUTINOS INH — Domingo 13/12/2026 */
 var TRAINING = {
 "ALANA":{e:"TROTO UNA VUELTA EN SENTIDO CONTRARIO (EP)",j:"L.LUCENA",t:"I.MARTINEZ"},
 "ALESS QUEEN":{e:"TROTO UNA VUELTA EN SENTIDO CONTRARIO (ES)",j:"J.LUGO",t:"R.D`ANGELO"},
@@ -676,30 +556,13 @@ var TRAINING = {
 "SRA. YUMI":{e:"(EP)",j:"M.PARRA",t:"R.GARCIA M"}
 };
 
-/* ==================================================================
-   PARSER ROBUSTO
-   ================================================================== */
-function parseNum(v){if(v===undefined||v===null||v===''||v==='-'||v==='1ra Vez'||v==='Retirado'||v==='RETIRADO')return 0;return parseFloat(String(v).replace(/\./g,'').replace(',','.'))||0}
+/* ===== PARSER ===== */
+function parseNum(v){if(v===undefined||v===null||v===''||v==='-'||v==='1ra Vez'||v==='Retirado')return 0;return parseFloat(String(v).replace(/\./g,'').replace(',','.'))||0}
 function parsePct(v){if(v===undefined||v===null||v===''||v==='-'||v==='1ra Vez'||v==='Retirado')return 0;return parseFloat(String(v).replace(/\./g,'').replace(',','.').replace('%',''))||0}
-function parseTime(v){
-  if(!v||v==='-'||v==='1ra Vez'||v==='—')return null;
-  const s=String(v).replace(',','.').replace(/[^\d.]/g,'').trim();
-  const n=parseFloat(s);
-  return isNaN(n)?null:n;
-}
+function parseTime(v){if(!v||v==='-'||v==='1ra Vez'||v==='—')return null;const s=String(v).replace(',','.').replace(/[^\d.]/g,'').trim();const n=parseFloat(s);return isNaN(n)?null:n}
 function cleanTime(v){return(!v||v==='-'||v==='—')?'—':v}
+function parsePace(ejercicio){if(!ejercicio)return null;const m=ejercicio.match(/\((E[PS])(?:\s*([+\-][A-Z]+))?\)/);if(!m)return null;return{base:m[1],mod:m[2]||''}}
 
-/* Parse pace from exercise string: E.P. / E.S. / E.P. (+GR) / E.S. (-GR) */
-function parsePace(ejercicio){
-  if(!ejercicio)return null;
-  const m=ejercicio.match(/\((E[PS])(?:\s*([+\-][A-Z]+))?\)/);
-  if(!m)return null;
-  return {base:m[1],mod:m[2]||''};
-}
-
-/* ==================================================================
-   BUILD DATASET
-   ================================================================== */
 var ALL_HORSES=[];
 var RACE_STATS=[];
 
@@ -707,31 +570,15 @@ function parseRow(str,raceNum){
   const a=str.split('|');
   if(a.length<5)return{retirado:true,num:a[0],name:a[1],raceNum};
   const d={
-    raceNum,
-    num:a[0],
-    name:a[1].trim(),
-    jockeyRaw:a[2]||'0%',
-    trainerRaw:a[3]||'0%',
-    yuntaRaw:a[4]||'—',
-    jockeyPct:parsePct(a[2]),
-    trainerPct:parsePct(a[3]),
-    yuntaPct:parsePct(a[4]),
-    tpoUlt:cleanTime(a[5]),
-    mejorTiempo:cleanTime(a[6]),
-    tiempoUltDist:cleanTime(a[7]),
-    tiempoProyAjuste:a[8]||'—',
-    tiempoVariable:a[9]||'—',
-    velocidad:parseNum(a[10]),
-    esfuerzo:parseNum(a[11]),
-    desaceleracion:parseNum(a[12]),
-    carga:parsePct(a[13]),
-    calificacion:parseNum(a[14]),
-    traqueos:parseNum(a[15]),
-    desviacion:parsePct(a[16]),
-    pctVictorias:parsePct(a[17]),
-    tiempoProyectado:a[18]||'—',
-    difCuerpos:a[19]||'0',
-    llegada:parseInt(a[20])||0
+    raceNum,num:a[0],name:a[1].trim(),
+    jockeyRaw:a[2]||'0%',trainerRaw:a[3]||'0%',yuntaRaw:a[4]||'—',
+    jockeyPct:parsePct(a[2]),trainerPct:parsePct(a[3]),yuntaPct:parsePct(a[4]),
+    tpoUlt:cleanTime(a[5]),mejorTiempo:cleanTime(a[6]),tiempoUltDist:cleanTime(a[7]),
+    tiempoProyAjuste:a[8]||'—',tiempoVariable:a[9]||'—',
+    velocidad:parseNum(a[10]),esfuerzo:parseNum(a[11]),desaceleracion:parseNum(a[12]),
+    carga:parsePct(a[13]),calificacion:parseNum(a[14]),traqueos:parseNum(a[15]),
+    desviacion:parsePct(a[16]),pctVictorias:parsePct(a[17]),
+    tiempoProyectado:a[18]||'—',difCuerpos:a[19]||'0',llegada:parseInt(a[20])||0
   };
   d.tiempoProyectadoSec = parseTime(d.tiempoProyectado);
   d.debutante = (d.tiempoProyectadoSec===null && d.tpoUlt==='—' && d.mejorTiempo==='1ra Vez');
@@ -740,16 +587,14 @@ function parseRow(str,raceNum){
   return d;
 }
 
-/* Probabilidad vía softmax sobre tiempo proyectado */
 function computeProbabilities(horses){
   const times=horses.map(h=>h.tiempoProyectadoSec);
   const valid=times.filter(t=>t!==null&&!isNaN(t));
   if(!valid.length)return horses.map(()=>0);
   const minT=Math.min(...valid);
-  const scale=1.2; // segundos
+  const scale=1.2;
   const weights=horses.map(h=>{
     if(h.tiempoProyectadoSec===null){
-      // Debutante: fallback a efectividad
       const proxy=Math.max(h.yuntaPct,h.jockeyPct,h.trainerPct)/100;
       return proxy*0.4;
     }
@@ -759,7 +604,6 @@ function computeProbabilities(horses){
   return weights.map(w=>w/total*100);
 }
 
-/* Score normalizado 0-100 */
 function computeScores(horses){
   if(!horses.length)return[];
   const maxVel=Math.max(...horses.map(h=>h.velocidad),1);
@@ -768,81 +612,57 @@ function computeScores(horses){
   const maxTra=Math.max(...horses.map(h=>h.trainerPct),1);
   const maxYun=Math.max(...horses.map(h=>h.yuntaPct),1);
   return horses.map(h=>{
-    const velN = (h.velocidad/maxVel)*100;
-    const esfN = (h.esfuerzo/maxEsf)*100;
-    const desN = (1-Math.min(h.desaceleracion,1.5))*100;
-    const jocN = (h.jockeyPct/maxJoc)*100;
-    const traN = (h.trainerPct/maxTra)*100;
-    const yunN = (h.yuntaPct/maxYun)*100;
-    return velN*0.28 + esfN*0.28 + desN*0.12 + yunN*0.15 + jocN*0.08 + traN*0.09;
+    const velN=(h.velocidad/maxVel)*100;
+    const esfN=(h.esfuerzo/maxEsf)*100;
+    const desN=(1-Math.min(h.desaceleracion,1.5))*100;
+    const jocN=(h.jockeyPct/maxJoc)*100;
+    const traN=(h.trainerPct/maxTra)*100;
+    const yunN=(h.yuntaPct/maxYun)*100;
+    return velN*0.28+esfN*0.28+desN*0.12+yunN*0.15+jocN*0.08+traN*0.09;
   });
 }
 
-/* Build */
 RACES.forEach(r=>{
   const parsed=r.rows.map(s=>parseRow(s,r.n));
   const valid=parsed.filter(h=>!h.retirado);
   const probs=computeProbabilities(valid);
   const scores=computeScores(valid);
-  valid.forEach((h,i)=>{
-    h.prob=probs[i];
-    h.score=scores[i];
-  });
+  valid.forEach((h,i)=>{h.prob=probs[i];h.score=scores[i]});
   const sortedByProb=[...valid].sort((a,b)=>b.prob-a.prob);
   const top3prob=sortedByProb.slice(0,3).reduce((s,h)=>s+h.prob,0);
   const winner=valid.find(h=>h.llegada===1)||sortedByProb[0];
   const maxProb=sortedByProb[0]?sortedByProb[0].prob:0;
-  // Dificultad de carrera
   let dificultad='media';
   if(maxProb>=40)dificultad='facil';
   else if(maxProb>=30)dificultad='segura';
   else if(maxProb>=20)dificultad='media';
   else dificultad='abierta';
-  // Value real = prob − (yunta * 0.4 + jockey * 0.35 + trainer * 0.25) / 100 * 100
+  // Value unificado (misma fórmula que se muestra en cards/maestra/jugadas)
   valid.forEach(h=>{
-    const esperada = (h.yuntaPct*0.5 + h.jockeyPct*0.3 + h.trainerPct*0.2);
-    h.value = h.prob - esperada;
+    const esperada=(h.yuntaPct*0.5+h.jockeyPct*0.3+h.trainerPct*0.2);
+    h.value=h.prob-esperada;
   });
   valid.forEach(h=>ALL_HORSES.push(h));
-  RACE_STATS.push({
-    n:r.n, dist:r.dist, tpo:r.tpo, vp:r.vp,
-    horses: valid,
-    retirados: parsed.filter(h=>h.retirado),
-    winner, top3prob, maxProb, dificultad,
-    favProb: winner ? winner.prob : 0
-  });
+  RACE_STATS.push({n:r.n,dist:r.dist,tpo:r.tpo,vp:r.vp,horses:valid,retirados:parsed.filter(h=>h.retirado),winner,top3prob,maxProb,dificultad,favProb:winner?winner.prob:0});
 });
 
-/* ==================================================================
-   UTILS
-   ================================================================== */
+/* ===== UTILS ===== */
 function chartColors(n){const pal=['#38bdf8','#a78bfa','#34d399','#fbbf24','#f87171','#fb923c','#facc15','#22d3ee','#e879f9','#4ade80','#f472b6','#94a3b8','#60a5fa','#c084fc','#fda4af','#67e8f9'];return pal[n%pal.length]}
 function badge(txt,cls){return '<span class="badge '+cls+'">'+txt+'</span>'}
 function fmtPct(v,d=2){return isFinite(v)?v.toFixed(d)+'%':'—'}
+function fmtPP(v){return (v>0?'+':'')+v.toFixed(1)+'pp'}
 
 function showToast(msg,type){
   const c=document.getElementById('toastContainer');
-  const t=document.createElement('div');
-  t.className='toast '+(type||'success');
+  const t=document.createElement('div');t.className='toast '+(type||'success');
   t.innerHTML=(type==='error'?'❌ ':'✓ ')+msg;
   c.appendChild(t);
   setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(400px)';setTimeout(()=>t.remove(),300)},2500);
 }
+function toggleTheme(){document.body.classList.toggle('light');try{localStorage.setItem('theme',document.body.classList.contains('light')?'light':'dark')}catch(e){}}
+function initTheme(){try{const t=localStorage.getItem('theme');if(t==='light')document.body.classList.add('light')}catch(e){}}
 
-function toggleTheme(){
-  document.body.classList.toggle('light');
-  try{localStorage.setItem('theme',document.body.classList.contains('light')?'light':'dark')}catch(e){}
-}
-function initTheme(){
-  try{
-    const t=localStorage.getItem('theme');
-    if(t==='light')document.body.classList.add('light');
-  }catch(e){}
-}
-
-/* ==================================================================
-   STATS GRID
-   ================================================================== */
+/* ===== STATS ===== */
 function renderStats(){
   const totalHorses=ALL_HORSES.length;
   const maxHorse=[...ALL_HORSES].sort((a,b)=>b.prob-a.prob)[0];
@@ -853,7 +673,6 @@ function renderStats(){
   const bestYunta=[...ALL_HORSES].sort((a,b)=>b.yuntaPct-a.yuntaPct)[0];
   const bestEsf=[...ALL_HORSES].sort((a,b)=>b.esfuerzo-a.esfuerzo)[0];
   const bestVel=[...ALL_HORSES].sort((a,b)=>b.velocidad-a.velocidad)[0];
-
   document.getElementById('statsGrid').innerHTML=`
     <div class="stat-card"><div class="label">Carreras</div><div class="value v-accent">16</div><div class="detail">Total analizadas</div></div>
     <div class="stat-card"><div class="label">Ejemplares</div><div class="value v-purple">${totalHorses}</div><div class="detail">Solo participantes</div></div>
@@ -861,59 +680,45 @@ function renderStats(){
     <div class="stat-card"><div class="label">Carrera más segura</div><div class="value v-green">C${segura.n}</div><div class="detail">Top 3 ~${fmtPct(segura.top3prob,1)}</div></div>
     <div class="stat-card"><div class="label">Carrera más abierta</div><div class="value v-red">C${abierta.n}</div><div class="detail">Top 3 ~${fmtPct(abierta.top3prob,1)}</div></div>
     <div class="stat-card"><div class="label">Probable mín.</div><div class="value v-red">${fmtPct(minRace.maxProb)}</div><div class="detail">C${minRace.n} — máxima incertidumbre</div></div>
-    <div class="stat-card"><div class="label">Value más fuerte</div><div class="value v-gold">${bestValue.name}</div><div class="detail">C${bestValue.raceNum} — ${bestValue.value>0?'+':''}${bestValue.value.toFixed(1)}pp</div></div>
+    <div class="stat-card"><div class="label">Value más fuerte</div><div class="value v-gold">${bestValue.name}</div><div class="detail">C${bestValue.raceNum} — ${fmtPP(bestValue.value)}</div></div>
     <div class="stat-card"><div class="label">Mejor yunta</div><div class="value v-gold">${fmtPct(bestYunta.yuntaPct,1)}</div><div class="detail">C${bestYunta.raceNum} — ${bestYunta.name}</div></div>
     <div class="stat-card"><div class="label">Mejor esfuerzo</div><div class="value v-accent">${bestEsf.esfuerzo.toFixed(1)}</div><div class="detail">C${bestEsf.raceNum} — ${bestEsf.name}</div></div>
     <div class="stat-card"><div class="label">Mejor velocidad</div><div class="value v-accent">${bestVel.velocidad.toFixed(1)}</div><div class="detail">C${bestVel.raceNum} — ${bestVel.name}</div></div>
   `;
 }
 
-/* ==================================================================
-   RACE NAVIGATOR
-   ================================================================== */
+/* ===== RACE NAV ===== */
 function renderRaceNav(){
-  const nav=document.getElementById('raceNav');
-  nav.innerHTML='';
-  const all=document.createElement('button');
-  all.className='race-chip';
+  const nav=document.getElementById('raceNav');nav.innerHTML='';
+  const all=document.createElement('button');all.className='race-chip';
   all.innerHTML='<span class="dot"></span>Todas';
-  all.onclick=()=>{document.getElementById('filterCarrera').value='';filterGlobal();updateRaceNav();};
+  all.onclick=()=>{document.getElementById('filterCarrera').value='';filterGlobal();updateRaceNav()};
   if(document.getElementById('filterCarrera').value==='')all.classList.add('active');
   nav.appendChild(all);
   RACE_STATS.forEach(r=>{
     const b=document.createElement('button');
     b.className='race-chip diff-'+r.dificultad;
-    b.innerHTML='<span class="dot"></span>C'+r.n+' <small style="color:var(--text-muted);font-weight:600;margin-left:2px">'+r.dist.replace(' MTS','')+'</small>';
+    b.innerHTML=`<span class="dot"></span>C${r.n} <small style="color:var(--text-muted);font-weight:600;margin-left:2px">${r.dist.replace(' MTS','')}</small>`;
     b.dataset.n=r.n;
     if(document.getElementById('filterCarrera').value==String(r.n))b.classList.add('active');
-    b.onclick=()=>{
-      document.getElementById('filterCarrera').value=r.n;
-      filterGlobal();
-      updateRaceNav();
-      document.querySelector('.section-title:nth-of-type(4)')?.scrollIntoView({behavior:'smooth',block:'start'});
-    };
+    b.onclick=()=>{document.getElementById('filterCarrera').value=r.n;filterGlobal();updateRaceNav()};
     nav.appendChild(b);
   });
 }
 function updateRaceNav(){
   const v=document.getElementById('filterCarrera').value;
   document.querySelectorAll('.race-chip').forEach(c=>{
-    c.classList.toggle('active', (v===''&&!c.dataset.n) || (c.dataset.n===v));
+    c.classList.toggle('active',(v===''&&!c.dataset.n)||(c.dataset.n===v));
   });
 }
 
-/* ==================================================================
-   CHARTS
-   ================================================================== */
+/* ===== CHARTS ===== */
 function renderSVGBarChart(svgId,data,maxVal,colorFn,formatter){
   const svg=document.getElementById(svgId);
   const W=600,H=220,padL=32,padR=8,padT=20,padB=32;
-  const chartW=W-padL-padR;
-  const chartH=H-padT-padB;
-  const barW=chartW/data.length*0.75;
-  const gap=chartW/data.length;
+  const chartW=W-padL-padR,chartH=H-padT-padB;
+  const barW=chartW/data.length*0.75,gap=chartW/data.length;
   let inner='';
-  // grid lines
   for(let i=0;i<=4;i++){
     const y=padT+chartH-(chartH*i/4);
     inner+=`<line class="grid-line" x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}"/>`;
@@ -921,47 +726,34 @@ function renderSVGBarChart(svgId,data,maxVal,colorFn,formatter){
   }
   data.forEach((d,i)=>{
     const h=maxVal>0?(d.value/maxVal)*chartH:0;
-    const x=padL+gap*i+gap*0.125;
-    const y=padT+chartH-h;
+    const x=padL+gap*i+gap*0.125,y=padT+chartH-h;
     const color=colorFn?colorFn(d,i):chartColors(i);
-    inner+=`<rect class="bar" x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${color}" data-idx="${i}" data-label="${d.label}" data-val="${d.value}"><title>${d.label}: ${formatter?formatter(d.value):d.value.toFixed(1)+'%'}</title></rect>`;
+    inner+=`<rect class="bar" x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${color}" data-idx="${i}" data-label="${d.label}"><title>${d.label}: ${formatter?formatter(d.value):d.value.toFixed(1)+'%'}</title></rect>`;
     inner+=`<text class="bar-value" x="${x+barW/2}" y="${y-3}" text-anchor="middle">${formatter?formatter(d.value):d.value.toFixed(0)}</text>`;
     inner+=`<text class="bar-label" x="${x+barW/2}" y="${H-12}" text-anchor="middle">${d.label}</text>`;
   });
   svg.innerHTML=inner;
   svg.querySelectorAll('.bar').forEach(bar=>{
-    bar.onclick=()=>{
-      const idx=parseInt(bar.dataset.idx);
-      const label=bar.dataset.label;
-      const n=parseInt(label.replace('C',''));
-      if(!isNaN(n)&&n>=1&&n<=16)openCarreraModal(n);
-    };
+    bar.onclick=()=>{const n=parseInt(bar.dataset.label.replace('C',''));if(!isNaN(n)&&n>=1&&n<=16)openCarreraModal(n)};
   });
 }
 
 function renderCharts(){
-  // Favoritos
   const favData=RACE_STATS.map(r=>({label:'C'+r.n,value:r.favProb}));
   const maxFav=Math.max(...favData.map(d=>d.value),1)*1.15;
   renderSVGBarChart('chartFav',favData,maxFav,(d,i)=>chartColors(parseInt(d.label.replace('C',''))),v=>v.toFixed(1)+'%');
-
-  // Apertura
   const apData=RACE_STATS.map(r=>({label:'C'+r.n,value:r.top3prob}));
-  renderSVGBarChart('chartApertura',apData,100,(d)=>d.value>=70?'#34d399':d.value>=55?'#fbbf24':'#f87171',v=>v.toFixed(0)+'%');
-
-  // Top values
+  renderSVGBarChart('chartApertura',apData,100,d=>d.value>=70?'#34d399':d.value>=55?'#fbbf24':'#f87171',v=>v.toFixed(0)+'%');
   const values=[...ALL_HORSES].filter(h=>h.value>0).sort((a,b)=>b.value-a.value).slice(0,10);
   const chartValue=document.getElementById('chartValue');chartValue.innerHTML='';
   const maxVal=Math.max(...values.map(v=>v.value),1);
   values.forEach((v,i)=>{
     const w=(v.value/maxVal)*100;
     const row=document.createElement('div');row.className='hbar-row';
-    row.innerHTML=`<div class="hbar-name" title="${v.name}">${v.name}</div><div class="hbar-track"><div class="hbar-fill" style="width:${Math.max(w,5)}%;background:${chartColors(i)}"><span>+${v.value.toFixed(1)}pp</span></div></div><div class="hbar-val">C${v.raceNum}</div>`;
+    row.innerHTML=`<div class="hbar-name" title="${v.name}">${v.name}</div><div class="hbar-track"><div class="hbar-fill" style="width:${Math.max(w,5)}%;background:${chartColors(i)}"><span>${fmtPP(v.value)}</span></div></div><div class="hbar-val">C${v.raceNum}</div>`;
     row.onclick=()=>openEjemplarModal(v);
     chartValue.appendChild(row);
   });
-
-  // Scatter
   const scatter=document.getElementById('chartScatter');scatter.innerHTML='';
   for(let i=1;i<5;i++){
     const gx=document.createElement('div');gx.className='scatter-grid-x';gx.style.top=(i*20)+'%';scatter.appendChild(gx);
@@ -973,8 +765,7 @@ function renderCharts(){
     const x=Math.min((h.velocidad/maxVel)*100,100);
     const y=Math.min((h.esfuerzo/maxEsf)*100,100);
     const dot=document.createElement('div');dot.className='scatter-dot';
-    dot.style.left=x+'%';dot.style.bottom=y+'%';
-    dot.style.background=chartColors(h.raceNum);
+    dot.style.left=x+'%';dot.style.bottom=y+'%';dot.style.background=chartColors(h.raceNum);
     dot.title=h.name+' (C'+h.raceNum+') — Vel: '+h.velocidad+' · Esf: '+h.esfuerzo+' · Prob: '+h.prob.toFixed(1)+'%';
     dot.onclick=()=>openEjemplarModal(h);
     scatter.appendChild(dot);
@@ -982,26 +773,18 @@ function renderCharts(){
   const xLbl=document.createElement('div');xLbl.className='scatter-x-label';xLbl.textContent='Índice Velocidad →';scatter.appendChild(xLbl);
   const yLbl=document.createElement('div');yLbl.className='scatter-y-label';yLbl.textContent='← Índice Esfuerzo Final';scatter.appendChild(yLbl);
   const legend=document.createElement('div');legend.className='legend';
-  RACE_STATS.forEach(r=>{
-    const item=document.createElement('div');item.className='legend-item';
-    item.innerHTML=`<div class="legend-dot" style="background:${chartColors(r.n)}"></div>C${r.n}`;
-    legend.appendChild(item);
-  });
+  RACE_STATS.forEach(r=>{const item=document.createElement('div');item.className='legend-item';item.innerHTML=`<div class="legend-dot" style="background:${chartColors(r.n)}"></div>C${r.n}`;legend.appendChild(item)});
   scatter.parentElement.appendChild(legend);
 }
 
-/* ==================================================================
-   GLOBAL TABLE
-   ================================================================== */
+/* ===== GLOBAL TABLE ===== */
 var globalSort={key:'score',dir:'desc'};
-
 function renderGlobal(){
   const search=(document.getElementById('searchGlobal').value||'').toLowerCase();
   const fC=document.getElementById('filterCarrera').value;
   const sortBy=document.getElementById('sortGlobal').value;
   const filterChips=document.querySelectorAll('#filtersGlobal .filter-chip.active');
   const activeFilters=Array.from(filterChips).map(c=>c.dataset.filter);
-
   let list=[...ALL_HORSES];
   if(fC)list=list.filter(h=>h.raceNum==fC);
   if(search)list=list.filter(h=>h.name.toLowerCase().includes(search)||h.jockeyRaw.toLowerCase().includes(search)||h.trainerRaw.toLowerCase().includes(search));
@@ -1009,32 +792,16 @@ function renderGlobal(){
   if(activeFilters.includes('debutante'))list=list.filter(h=>h.debutante);
   if(activeFilters.includes('favorite'))list=list.filter(h=>h.prob>=20);
   if(activeFilters.includes('risk'))list=list.filter(h=>h.value<-5);
-
   const sortMap={score:'score',prob:'prob',vel:'velocidad',esf:'esfuerzo',value:'value',yunta:'yuntaPct',name:'name',race:'raceNum',des:'desaceleracion',jockey:'jockeyPct',trainer:'trainerPct',traq:'traqueos',rank:'score'};
   const k=sortMap[globalSort.key]||'score';
-  list.sort((a,b)=>{
-    const va=a[k],vb=b[k];
-    if(typeof va==='string')return globalSort.dir==='asc'?va.localeCompare(vb):vb.localeCompare(va);
-    return globalSort.dir==='asc'?va-vb:vb-va;
-  });
-  // Also apply select as override
-  if(sortBy&&sortBy!==globalSort.key){
-    const k2=sortMap[sortBy]||'score';
-    list.sort((a,b)=>{
-      const va=a[k2],vb=b[k2];
-      if(typeof va==='string')return vb.localeCompare(va);
-      return vb-va;
-    });
-  }
-
+  list.sort((a,b)=>{const va=a[k],vb=b[k];if(typeof va==='string')return globalSort.dir==='asc'?va.localeCompare(vb):vb.localeCompare(va);return globalSort.dir==='asc'?va-vb:vb-va});
+  if(sortBy&&sortBy!==globalSort.key){const k2=sortMap[sortBy]||'score';list.sort((a,b)=>{const va=a[k2],vb=b[k2];if(typeof va==='string')return vb.localeCompare(va);return vb-va})}
   const tbody=document.getElementById('tbodyGlobal');tbody.innerHTML='';
   list.forEach((h,i)=>{
     const tr=document.createElement('tr');
     if(h.llegada===1)tr.classList.add('winner-row');
     tr.onclick=()=>openEjemplarModal(h);
     const scClass=h.score>=70?'v-green':h.score>=50?'v-yellow':'v-red';
-    const valueClass=h.value>0?'v-green':h.value<-5?'v-red':'';
-    const valueStr=(h.value>0?'+':'')+h.value.toFixed(1);
     const debBadge=h.debutante?'<span class="badge b-new" style="margin-left:4px">🆕</span>':'';
     tr.innerHTML=`<td class="strong">${i+1}</td>
       <td>${badge('C'+h.raceNum,'b-blue')}</td>
@@ -1053,23 +820,17 @@ function renderGlobal(){
 }
 function filterGlobal(){renderGlobal()}
 
-/* Sortable headers */
 document.querySelectorAll('#tableGlobal thead th').forEach(th=>{
   th.addEventListener('click',()=>{
     const k=th.dataset.sort;
-    if(globalSort.key===k){
-      globalSort.dir=globalSort.dir==='asc'?'desc':'asc';
-    } else {
-      globalSort.key=k;
-      globalSort.dir=k==='name'?'asc':'desc';
-    }
+    if(globalSort.key===k){globalSort.dir=globalSort.dir==='asc'?'desc':'asc'}
+    else{globalSort.key=k;globalSort.dir=k==='name'?'asc':'desc'}
     document.querySelectorAll('#tableGlobal thead th').forEach(t=>t.classList.remove('sort-asc','sort-desc'));
     th.classList.add('sort-'+globalSort.dir);
     renderGlobal();
   });
 });
 
-/* Filters */
 function renderFilters(){
   const f=document.getElementById('filtersGlobal');
   const chips=[
@@ -1080,18 +841,13 @@ function renderFilters(){
   ];
   f.innerHTML='';
   chips.forEach(c=>{
-    const b=document.createElement('button');
-    b.className='filter-chip';
-    b.dataset.filter=c.k;
-    b.textContent=c.label;
+    const b=document.createElement('button');b.className='filter-chip';b.dataset.filter=c.k;b.textContent=c.label;
     b.onclick=()=>{b.classList.toggle('active');renderGlobal()};
     f.appendChild(b);
   });
 }
 
-/* ==================================================================
-   MASTER TABLE
-   ================================================================== */
+/* ===== MASTER TABLE — usa value (unificado) ===== */
 function renderMaestra(){
   const tbody=document.getElementById('tbodyMaestra');tbody.innerHTML='';
   RACE_STATS.forEach(r=>{
@@ -1109,7 +865,7 @@ function renderMaestra(){
       <td>${difBadge}</td>
       <td class="strong">${r.winner?r.winner.name:'—'}</td>
       <td class="num ${probClass}">${fmtPct(r.favProb)}</td>
-      <td>${bestValue?bestValue.name+' '+(bestValue.value>0?'<span class="v-green">+'+bestValue.value.toFixed(1)+'pp</span>':''):'—'}</td>
+      <td>${bestValue?bestValue.name+' <span class="${bestValue.value>0?'v-green':'v-red'}">'+fmtPP(bestValue.value)+'</span>':'—'}</td>
       <td class="num">${bestValue?fmtPct(bestValue.prob):'—'}</td>
       <td>${worstRisk?'<span class="badge b-red">'+worstRisk.name+'</span>':'<span class="dim">—</span>'}</td>
       <td class="dim">${clave}</td>`;
@@ -1117,9 +873,7 @@ function renderMaestra(){
   });
 }
 
-/* ==================================================================
-   PODIO
-   ================================================================== */
+/* ===== PODIO ===== */
 function renderPodio(){
   const byProb=[...RACE_STATS].sort((a,b)=>b.maxProb-a.maxProb);
   const byTop3=[...RACE_STATS].sort((a,b)=>a.top3prob-b.top3prob);
@@ -1129,12 +883,11 @@ function renderPodio(){
   const byYunta=[...ALL_HORSES].sort((a,b)=>b.yuntaPct-a.yuntaPct);
   const byTrainer=[...ALL_HORSES].sort((a,b)=>b.trainerPct-a.trainerPct);
   const byFragile=[...ALL_HORSES].filter(h=>h.prob>5).sort((a,b)=>a.value-b.value);
-
   const rows=[
     ['Carreras más seguras',byProb.slice(0,3).map(r=>badge('C'+r.n+' — '+(r.winner?r.winner.name:'—')+' ('+fmtPct(r.maxProb,1)+')','b-green')).join('')],
     ['Carreras más abiertas',byTop3.slice(0,3).map(r=>badge('C'+r.n+' — top 3 ~'+fmtPct(r.top3prob,1),'b-red')).join('')],
-    ['Value más fuerte',byScore.filter(h=>h.value>0).slice(0,3).map(h=>badge(h.name+' (C'+h.raceNum+') +'+h.value.toFixed(1)+'pp','b-gold')).join('')],
-    ['Favorito más frágil',byFragile.slice(0,3).map(h=>badge(h.name+' (C'+h.raceNum+') '+h.value.toFixed(1)+'pp','b-red')).join('')],
+    ['Value más fuerte',byScore.filter(h=>h.value>0).sort((a,b)=>b.value-a.value).slice(0,3).map(h=>badge(h.name+' (C'+h.raceNum+') '+fmtPP(h.value),'b-gold')).join('')],
+    ['Favorito más frágil',byFragile.slice(0,3).map(h=>badge(h.name+' (C'+h.raceNum+') '+fmtPP(h.value),'b-red')).join('')],
     ['Mejor esfuerzo final',byEsf.slice(0,3).map(h=>badge(h.name+' (C'+h.raceNum+') — '+h.esfuerzo.toFixed(1),'b-blue')).join('')],
     ['Mejor desaceleración',byDes.slice(0,3).map(h=>badge(h.name+' (C'+h.raceNum+') — '+h.desaceleracion.toFixed(2),'b-blue')).join('')],
     ['Mejor yunta',byYunta.slice(0,3).map(h=>badge(h.name+' (C'+h.raceNum+') — '+fmtPct(h.yuntaPct,1),'b-gold')).join('')],
@@ -1149,30 +902,34 @@ function renderPodio(){
   });
 }
 
-/* ==================================================================
-   JUGADAS
-   ================================================================== */
+/* ===== JUGADAS — CORREGIDO: Exacta/Trifecta por llegada, Value por value real ===== */
 function renderJugadas(){
   const tbody=document.getElementById('tbodyJugadas');tbody.innerHTML='';
   RACE_STATS.forEach(r=>{
-    const sorted=[...r.horses].sort((a,b)=>b.score-a.score);
-    const ganador=r.winner;
-    const segundo=sorted.find(h=>h!==ganador);
-    const tercero=sorted.find(h=>h!==ganador&&h!==segundo);
-    const value=sorted[0];
+    // ✅ Exacta/Trifecta por orden de llegada real simulado
+    const byLlegada = [...r.horses].sort((a,b)=>a.llegada-b.llegada);
+    const ganador = byLlegada[0];
+    const segundo = byLlegada[1];
+    const tercero = byLlegada[2];
+    // ✅ Value por diferencia real prob − esperada (misma fórmula que cards/maestra)
+    const byValue = [...r.horses].sort((a,b)=>b.value-a.value);
+    const value = byValue[0];
+    const valueBadge = value.value > 0
+      ? badge(value.name + ' (' + value.num + ') ' + fmtPP(value.value), 'b-gold')
+      : badge(value.name + ' (' + value.num + ') ' + fmtPP(value.value), 'b-red');
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td class="strong">${r.n}</td>
+    tr.onclick=()=>openCarreraModal(r.n);
+    tr.innerHTML=`
+      <td class="strong">${r.n}</td>
       <td>${ganador.name} (${ganador.num})</td>
-      <td class="num">${ganador.num} → ${segundo?segundo.num+'/'+(tercero?tercero.num:''):'—'}</td>
+      <td class="num">${ganador.num} → ${segundo ? segundo.num + '/' + (tercero?tercero.num:'') : '—'}</td>
       <td class="num">${ganador.num}-${segundo?segundo.num:'—'}-${tercero?tercero.num:'—'}</td>
-      <td>${value!==ganador?badge(value.name,'b-gold'):badge(ganador.name,'b-gold')}</td>`;
+      <td>${valueBadge}</td>`;
     tbody.appendChild(tr);
   });
 }
 
-/* ==================================================================
-   VALUE / RISK CARDS
-   ================================================================== */
+/* ===== VALUE / RISK CARDS — misma fórmula que maestra/jugadas ===== */
 function renderValueCards(){
   const values=[...ALL_HORSES].filter(h=>h.value>0).sort((a,b)=>b.value-a.value).slice(0,10);
   const grid=document.getElementById('valueGrid');grid.innerHTML='';
@@ -1180,26 +937,23 @@ function renderValueCards(){
     const div=document.createElement('div');div.className='value-card';
     div.onclick=()=>openEjemplarModal(v);
     div.innerHTML=`<div class="vc-top"><span class="vc-name">${v.name}</span><span class="vc-race">C${v.raceNum}</span></div>
-      <div class="vc-pct v-gold">+${v.value.toFixed(1)}pp</div>
+      <div class="vc-pct v-gold">${fmtPP(v.value)}</div>
       <div class="vc-desc">Prob ${fmtPct(v.prob,1)} · Score ${v.score.toFixed(1)} · Vel ${v.velocidad.toFixed(1)} · Esf ${v.esfuerzo.toFixed(1)} · Yunta ${fmtPct(v.yuntaPct,1)}</div>`;
     grid.appendChild(div);
   });
-
   const risks=[...ALL_HORSES].filter(h=>h.prob>5&&h.value<0).sort((a,b)=>a.value-b.value).slice(0,6);
   const rgrid=document.getElementById('riskGrid');rgrid.innerHTML='';
   risks.forEach(v=>{
     const div=document.createElement('div');div.className='value-card risk';
     div.onclick=()=>openEjemplarModal(v);
     div.innerHTML=`<div class="vc-top"><span class="vc-name">${v.name}</span><span class="vc-race">C${v.raceNum}</span></div>
-      <div class="vc-pct v-red">${v.value.toFixed(1)}pp</div>
+      <div class="vc-pct v-red">${fmtPP(v.value)}</div>
       <div class="vc-desc">Prob ${fmtPct(v.prob,1)} · Score ${v.score.toFixed(1)} · Vel ${v.velocidad.toFixed(1)} · Esf ${v.esfuerzo.toFixed(1)} · Jockey ${fmtPct(v.jockeyPct,1)}</div>`;
     rgrid.appendChild(div);
   });
 }
 
-/* ==================================================================
-   TRAINING
-   ================================================================== */
+/* ===== TRAINING ===== */
 function renderTraining(filter){
   const tbody=document.getElementById('tbodyEjercicios');tbody.innerHTML='';
   const search=(filter||'').toLowerCase();
@@ -1219,9 +973,7 @@ function renderTraining(filter){
 }
 function filterTraining(){renderTraining(document.getElementById('searchTraining').value)}
 
-/* ==================================================================
-   CONCLUSION
-   ================================================================== */
+/* ===== CONCLUSION ===== */
 function renderConclusion(){
   const abiertas=RACE_STATS.filter(r=>r.top3prob<50).length;
   const bestValue=[...ALL_HORSES].filter(h=>h.value>0).sort((a,b)=>b.value-a.value)[0];
@@ -1233,18 +985,14 @@ function renderConclusion(){
     <br><br>
     🏆 <strong>Mejor score global:</strong> <strong>${bestScore.name} (C${bestScore.raceNum})</strong> con ${bestScore.score.toFixed(1)} puntos.
     <br>
-    💎 <strong>Value más fuerte:</strong> <strong>${bestValue?bestValue.name+' (C'+bestValue.raceNum+') +'+bestValue.value.toFixed(1)+'pp':'—'}</strong>.
+    💎 <strong>Value más fuerte:</strong> <strong>${bestValue?bestValue.name+' (C'+bestValue.raceNum+') '+fmtPP(bestValue.value):'—'}</strong>.
     <br>
     🤝 <strong>Mejor yunta:</strong> <strong>${bestYunta.name} (C${bestYunta.raceNum})</strong> con ${fmtPct(bestYunta.yuntaPct,1)} · trainer ${fmtPct(bestYunta.trainerPct,2)}.
     <br><br>
-    <em>Nota: Ejemplares retirados excluidos (SIZZLE, COLDER WEATHER en C4; GUANGZHOU en C14; PINOCHERO en C16). Ejercicios matutinos del INH correspondientes al sábado 12/12/2026. Probabilidades recalculadas vía softmax de tiempo proyectado con escala de 1.2s. Score ponderado: Vel 28% · Esf 28% · Desac 12% · Yunta 15% · Jockey 8% · Trainer 9%.</em>`;
+    <em>Nota: Ejemplares retirados excluidos (SIZZLE, COLDER WEATHER en C4; GUANGZHOU en C14; PINOCHERO en C16). Ejercicios matutinos del INH correspondientes al sábado 12/12/2026. Probabilidades recalculadas vía softmax de tiempo proyectado con escala de 1.2s. Score ponderado: Vel 28% · Esf 28% · Desac 12% · Yunta 15% · Jockey 8% · Trainer 9%. <strong>Value unificado en las 3 secciones</strong> (prob real − prob esperada por efectividad).</em>`;
 }
 
-/* ==================================================================
-   MODALES
-   ================================================================== */
-var currentModalTab='resumen';
-
+/* ===== MODALES ===== */
 function openCarreraModal(n){
   const r=RACE_STATS.find(x=>x.n===n);if(!r)return;
   let rows='';
@@ -1255,16 +1003,13 @@ function openCarreraModal(n){
       <td class="num">${h.velocidad.toFixed(1)}</td>
       <td class="num">${h.esfuerzo.toFixed(1)}</td>
       <td class="num">${h.desaceleracion.toFixed(2)}</td>
-      <td class="num ${valueClass}">${(h.value>0?'+':'')+h.value.toFixed(1)}</td>
+      <td class="num ${valueClass}">${fmtPP(h.value)}</td>
       <td class="num">${h.llegada}</td></tr>`;
   });
   let warningHtml='';
-  if(r.retirados.length>0){
-    warningHtml=`<div class="alert-box"><strong>⚠️ RETIRADOS:</strong> ${r.retirados.map(h=>h.name).join(', ')}</div>`;
-  }
+  if(r.retirados.length>0)warningHtml=`<div class="alert-box"><strong>⚠️ RETIRADOS:</strong> ${r.retirados.map(h=>h.name).join(', ')}</div>`;
   const difMap={facil:'b-gold',segura:'b-green',media:'b-yellow',abierta:'b-red'};
   const difLabel={facil:'Fácil',segura:'Segura',media:'Media',abierta:'Abierta'};
-
   let html='<button class="modal-close" onclick="closeModal()">×</button>';
   html+=`<h2>Carrera ${r.n} — ${r.dist}</h2>`;
   html+=`<div class="m-sub">TPO probable ${r.tpo} · VP últ. semana ${r.vp} · <span class="badge ${difMap[r.dificultad]}">${difLabel[r.dificultad]}</span></div>`;
@@ -1284,24 +1029,20 @@ function openCarreraModal(n){
 }
 
 function openEjemplarModal(h){
-  currentModalTab='resumen';
   let html='<button class="modal-close" onclick="closeModal()">×</button>';
   html+=`<h2>${h.name} ${h.debutante?'<span class="badge b-new" style="font-size:.6rem">🆕 DEBUTANTE</span>':''}</h2>`;
-  html+=`<div class="m-sub">Carrera ${h.raceNum} · Score ${h.score.toFixed(1)} · Prob. real ${fmtPct(h.prob)} · Llegada ${h.llegada}º · ${h.value>0?'<span class="v-green">Value +'+h.value.toFixed(1)+'pp</span>':'<span class="v-red">Value '+h.value.toFixed(1)+'pp</span>'}</div>`;
-
+  html+=`<div class="m-sub">Carrera ${h.raceNum} · Score ${h.score.toFixed(1)} · Prob. real ${fmtPct(h.prob)} · Llegada ${h.llegada}º · Value <span class="${h.value>0?'v-green':'v-red'}">${fmtPP(h.value)}</span></div>`;
   html+=`<div class="m-tabs">
     <button class="m-tab active" data-tab="resumen" onclick="switchTab('resumen')">📊 Resumen</button>
     <button class="m-tab" data-tab="indices" onclick="switchTab('indices')">📈 Índices</button>
     <button class="m-tab" data-tab="ejercicio" onclick="switchTab('ejercicio')">🏃 Ejercicio</button>
     <button class="m-tab" data-tab="tiempos" onclick="switchTab('tiempos')">⏱️ Tiempos</button>
   </div>`;
-
-  // RESUMEN
   html+=`<div class="m-panel active" data-panel="resumen">
     <div class="modal-grid">
       <div class="modal-stat"><div class="ms-label">Prob. real</div><div class="ms-value v-accent">${fmtPct(h.prob)}</div></div>
       <div class="modal-stat"><div class="ms-label">Score</div><div class="ms-value v-green">${h.score.toFixed(1)}</div></div>
-      <div class="modal-stat"><div class="ms-label">Value</div><div class="ms-value ${h.value>0?'v-green':'v-red'}">${(h.value>0?'+':'')+h.value.toFixed(1)}pp</div></div>
+      <div class="modal-stat"><div class="ms-label">Value</div><div class="ms-value ${h.value>0?'v-green':'v-red'}">${fmtPP(h.value)}</div></div>
       <div class="modal-stat"><div class="ms-label">Llegada</div><div class="ms-value">${h.llegada}º</div></div>
       <div class="modal-stat"><div class="ms-label">Jockey</div><div class="ms-value">${fmtPct(h.jockeyPct)}</div></div>
       <div class="modal-stat"><div class="ms-label">Trainer</div><div class="ms-value">${fmtPct(h.trainerPct)}</div></div>
@@ -1309,8 +1050,6 @@ function openEjemplarModal(h){
       <div class="modal-stat"><div class="ms-label">Traqueos</div><div class="ms-value">${h.traqueos.toFixed(1)}</div></div>
     </div>
   </div>`;
-
-  // INDICES
   html+=`<div class="m-panel" data-panel="indices">
     <div class="modal-bar"><div class="mb-label"><span>Velocidad</span><span>${h.velocidad.toFixed(1)}</span></div><div class="mb-track"><div class="mb-fill" style="width:${Math.min(h.velocidad,100)}%;background:var(--accent)"></div></div></div>
     <div class="modal-bar"><div class="mb-label"><span>Esfuerzo final</span><span>${h.esfuerzo.toFixed(1)}</span></div><div class="mb-track"><div class="mb-fill" style="width:${Math.min(h.esfuerzo,100)}%;background:var(--green)"></div></div></div>
@@ -1325,8 +1064,6 @@ function openEjemplarModal(h){
       <div class="modal-stat"><div class="ms-label">% Vict.</div><div class="ms-value">${fmtPct(h.pctVictorias)}</div></div>
     </div>
   </div>`;
-
-  // EJERCICIO
   let ejHtml='<div class="info-box"><strong>Sin ejercicio reportado en el INH.</strong></div>';
   if(h.training){
     ejHtml=`<div class="modal-grid">
@@ -1337,8 +1074,6 @@ function openEjemplarModal(h){
     </div>`;
   }
   html+=`<div class="m-panel" data-panel="ejercicio">${ejHtml}</div>`;
-
-  // TIEMPOS
   html+=`<div class="m-panel" data-panel="tiempos">
     <div class="modal-grid">
       <div class="modal-stat"><div class="ms-label">TPO últ. carrera</div><div class="ms-value">${h.tpoUlt}</div></div>
@@ -1351,46 +1086,42 @@ function openEjemplarModal(h){
       <div class="modal-stat"><div class="ms-label">Llegada</div><div class="ms-value">${h.llegada}º</div></div>
     </div>
   </div>`;
-
   document.getElementById('modalContent').innerHTML=html;
   document.getElementById('modal').classList.add('active');
 }
 
 function switchTab(tab){
-  currentModalTab=tab;
   document.querySelectorAll('.m-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
   document.querySelectorAll('.m-panel').forEach(p=>p.classList.toggle('active',p.dataset.panel===tab));
 }
-
 function closeModal(){document.getElementById('modal').classList.remove('active')}
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')closeModal();
-  // Shortcuts 1-9, 0 for race 10-16
   if(document.getElementById('modal').classList.contains('active'))return;
   if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
-  const k=e.key;
-  if(k>='1'&&k<='9'){
-    const n=parseInt(k);
-    if(n>=1&&n<=9){
-      document.getElementById('filterCarrera').value=n;
-      filterGlobal();updateRaceNav();
-    }
+  if(e.key>='1'&&e.key<='9'){
+    const n=parseInt(e.key);
+    if(n>=1&&n<=9){document.getElementById('filterCarrera').value=n;filterGlobal();updateRaceNav()}
   }
 });
 
-/* ==================================================================
-   EXPORT CSV
-   ================================================================== */
+/* ===== EXPORT CSV ===== */
 function exportCSV(){
   let csv='Carrera,Distancia,TPO Probable,ProbMax,ProbReal,Ganador,Value,Score,Retirados\n';
   RACE_STATS.forEach(r=>{
     const sorted=[...r.horses].sort((a,b)=>b.value-a.value);
     const v=sorted[0];
-    csv+=`${r.n},${r.dist},${r.tpo},${r.maxProb.toFixed(2)},${r.favProb.toFixed(2)},"${r.winner.name}","${v.name} ${v.value>0?'+':''}${v.value.toFixed(2)}",${v.score.toFixed(1)},"${r.retirados.map(h=>h.name).join(' - ')}"\n`;
+    csv+=`${r.n},${r.dist},${r.tpo},${r.maxProb.toFixed(2)},${r.favProb.toFixed(2)},"${r.winner.name}","${v.name} ${fmtPP(v.value)}",${v.score.toFixed(1)},"${r.retirados.map(h=>h.name).join(' - ')}"\n`;
   });
   csv+='\n\nRANKING GLOBAL\nPos,Carrera,Ejemplar,Score,Prob%,Value,Vel,Esf,Desac,Jockey,Trainer,Yunta,Traqueos,Llegada,Debutante,Ejercicio INH\n';
   [...ALL_HORSES].sort((a,b)=>b.score-a.score).forEach((h,i)=>{
     csv+=`${i+1},C${h.raceNum},"${h.name}",${h.score.toFixed(1)},${h.prob.toFixed(2)},${h.value.toFixed(2)},${h.velocidad},${h.esfuerzo},${h.desaceleracion},${h.jockeyPct.toFixed(2)},${h.trainerPct.toFixed(2)},${h.yuntaPct.toFixed(2)},${h.traqueos},${h.llegada},${h.debutante?'SÍ':'NO'},"${h.training?h.training.e:'No reportado'}"\n`;
+  });
+  csv+='\n\nJUGADAS (value unificado)\nCarrera,Ganador,Exacta,Trifecta,Value,ValuePP\n';
+  RACE_STATS.forEach(r=>{
+    const byLlegada=[...r.horses].sort((a,b)=>a.llegada-b.llegada);
+    const byValue=[...r.horses].sort((a,b)=>b.value-a.value);
+    csv+=`${r.n},"${byLlegada[0].name}","${byLlegada[0].num} -> ${byLlegada[1].num}/${byLlegada[2].num}","${byLlegada[0].num}-${byLlegada[1].num}-${byLlegada[2].num}","${byValue[0].name}",${byValue[0].value.toFixed(2)}\n`;
   });
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
   const url=URL.createObjectURL(blob);
@@ -1399,9 +1130,7 @@ function exportCSV(){
   showToast('CSV exportado correctamente','success');
 }
 
-/* ==================================================================
-   INIT
-   ================================================================== */
+/* ===== INIT ===== */
 (function init(){
   initTheme();
   renderStats();
@@ -1409,10 +1138,7 @@ function exportCSV(){
   renderCharts();
   renderFilters();
   const sel=document.getElementById('filterCarrera');
-  RACE_STATS.forEach(r=>{
-    const o=document.createElement('option');o.value=r.n;o.textContent='Carrera '+r.n;sel.appendChild(o);
-  });
-  // Add "Todas" option at top
+  RACE_STATS.forEach(r=>{const o=document.createElement('option');o.value=r.n;o.textContent='Carrera '+r.n;sel.appendChild(o)});
   const allOpt=document.createElement('option');allOpt.value='';allOpt.textContent='Todas las carreras';
   sel.insertBefore(allOpt,sel.firstChild);
   renderGlobal();
